@@ -6,6 +6,7 @@
   <title>Patchwork</title>
   <!-- Empty icon, so the browser doesn't ask for a favicon.ico that isn't there. -->
   <link rel="icon" href="data:,">
+  <link rel="preload" href="./fonts/patrick_hand.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="./src/ui/styles.css">
 
   <!-- Tells the browser where "three" lives. Everything is local, so the game works offline. -->
@@ -20,9 +21,72 @@
 </head>
 <body>
   <canvas id="game"></canvas>
+
+  <!-- Buttons say what they do with data-action. src/main.js has the matching actions. -->
   <div id="ui">
-    <p id="message" role="status"></p>
+
+    <!-- Shown around the level while playing -->
+    <div id="hud" hidden>
+      <p id="objective" class="card"></p>
+      <div id="top-right">
+        <ul id="friends" aria-label="Friends awakened"></ul>
+        <button id="pause-button" class="card" data-action="pause" aria-label="Pause">
+          <span></span><span></span>
+        </button>
+      </div>
+      <p id="hint" class="card" role="status"></p>
+      <ul id="controls" class="card">
+        <li><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> / Arrows <b>Move</b></li>
+        <li><kbd>Z</kbd> <b>Undo</b></li>
+        <li><kbd>R</kbd> <b>Restart</b></li>
+      </ul>
+    </div>
+
+    <!-- One of these at a time. The name in data-screen matches the screen in src/main.js. -->
+    <section class="screen" data-screen="title">
+      <h1 aria-label="Patchwork">
+        <span>P</span><span>A</span><span>T</span><span>C</span><span>H</span><span>W</span><span>O</span><span>R</span><span>K</span>
+      </h1>
+      <div class="card panel">
+        <p>A tiny creature making a path through a forgotten craft room.</p>
+        <button class="main-button" data-action="play">Play</button>
+        <ul class="key-list">
+          <li><span><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> or arrows</span> Move</li>
+          <li><kbd>Z</kbd> Undo</li>
+          <li><kbd>R</kbd> Restart</li>
+          <li><kbd>Esc</kbd> Pause</li>
+        </ul>
+        <p class="small">Made by [Your Name]</p>
+      </div>
+    </section>
+
+    <section class="screen" data-screen="paused" hidden>
+      <div class="card panel">
+        <h2>Paused</h2>
+        <button class="main-button" data-action="resume">Resume</button>
+        <button data-action="restart">Restart level</button>
+      </div>
+    </section>
+
+    <section class="screen" data-screen="gameover" hidden>
+      <div class="card panel">
+        <h2 id="gameover-text"></h2>
+        <button class="main-button" data-action="restart">Retry</button>
+        <p class="small">or press <kbd>R</kbd></p>
+      </div>
+    </section>
+
+    <section class="screen" data-screen="complete" hidden>
+      <div class="card panel">
+        <h2>A new friend has awakened!</h2>
+        <div id="new-friend"></div>
+        <button id="next-button" class="main-button" data-action="next">Next</button>
+        <button id="replay-button" class="main-button" data-action="restart">Replay</button>
+      </div>
+    </section>
+
   </div>
+
   <script type="module" src="./src/main.js"></script>
 </body>
 </html>

@@ -388,7 +388,8 @@ test('undo restores the Worm, crates and item exactly, all the way back', () => 
   const game = createGame(LEVELS[0]);
   const snapshots = [];
   for (const key of LEVEL_1_SOLUTION) {
-    snapshots.push(structuredClone(game.state));
+    const { level, ...changing } = game.state; // the level itself never changes
+    snapshots.push({ level, ...structuredClone(changing) });
     game.move(KEYS[key]);
   }
   assert.equal(game.state.status, 'won');

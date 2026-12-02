@@ -12,7 +12,9 @@ function setUp() {
   const input = createInput(target, {
     onUndo: () => calls.push('undo'),
     onRestart: () => calls.push('restart'),
+    onPause: () => calls.push('pause'),
   });
+  input.setEnabled(true);
   const send = (type, code, extra) => {
     const event = Object.assign(new Event(type, { cancelable: true }), { code, ...extra });
     target.dispatchEvent(event);
@@ -95,6 +97,22 @@ test('Z undoes and repeats when held, R restarts once', () => {
   down('KeyR');
   down('KeyR', { repeat: true });
   assert.deepEqual(calls, ['undo', 'undo', 'restart']);
+});
+
+test('while a panel is showing, moves and undo are ignored and not remembered', () => {
+  const { input, calls, down } = setUp();
+  input.setEnabled(false);
+  down('KeyD');
+  down('KeyZ');
+  input.setEnabled(true);
+  assert.equal(input.next(10000), null);
+  assert.deepEqual(calls, []);
+
+  // R and Esc still reach the game, which decides what they do on each panel.
+  input.setEnabled(false);
+  down('KeyR');
+  down('Escape');
+  assert.deepEqual(calls, ['restart', 'pause']);
 });
 
 test('browser shortcuts such as Ctrl+R are left alone', () => {

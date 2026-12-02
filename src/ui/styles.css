@@ -1,8 +1,35 @@
+/* Patrick Hand, stored in this project so the game works offline. */
+@font-face {
+  font-family: 'Patrick Hand';
+  src: url('../../fonts/patrick_hand.woff2') format('woff2');
+  font-display: block;
+}
+
+:root {
+  --cream: #efe3cb;
+  --paper: #fdf4e1;
+  --ink: #54402f;
+  --stitch: #c39b78;
+  --sage: #b9c9a0;
+  --pink: #e8bdb5;
+  --blue: #b3cad8;
+  --yellow: #f2d58c;
+  --terracotta: #dba183;
+}
+
+* {
+  box-sizing: border-box;
+}
+
 html, body {
   margin: 0;
   height: 100%;
   overflow: hidden;
-  background: #efe3cb; /* warm cream, shown until the 3D scene is ready */
+  background: var(--cream); /* shown until the 3D scene is ready */
+}
+
+[hidden] {
+  display: none !important;
 }
 
 #game {
@@ -15,24 +42,247 @@ html, body {
 #ui {
   position: fixed;
   inset: 0;
-  pointer-events: none;
+  color: var(--ink);
+  font: 20px/1.3 'Patrick Hand', cursive;
 }
 
-/* A plain message card. The real panels come in Stage 3. */
-#message {
+#ui p, #ui ul, #ui h1, #ui h2 {
+  margin: 0;
+  padding: 0;
+  font-weight: normal;
+  list-style: none;
+}
+
+#ui b {
+  font-weight: normal;
+}
+
+/* ---------- Shared pieces ---------- */
+
+/* A piece of paper with a line of stitches just inside its edge. */
+#ui .card {
+  border: none;
+  border-radius: 14px;
+  background: var(--paper);
+  outline: 2px dashed var(--stitch);
+  outline-offset: -7px;
+  box-shadow: 0 2px 0 #dcc6a2, 0 6px 16px rgb(84 64 47 / 25%);
+}
+
+kbd {
+  display: inline-block;
+  min-width: 1.5em;
+  margin-right: 3px;
+  padding: 0 0.35em;
+  border: 2px solid var(--stitch);
+  border-bottom-width: 4px;
+  border-radius: 6px;
+  background: #fffaf0;
+  font: inherit;
+  text-align: center;
+}
+
+button {
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+.panel button {
+  min-width: 190px;
+  padding: 9px 24px;
+  border: 2px dashed var(--stitch);
+  border-radius: 12px;
+  background: transparent;
+  font-size: 24px;
+}
+
+.panel .main-button {
+  border-color: #8d5a3f;
+  background: var(--terracotta);
+  box-shadow: 0 3px 0 #b97c5d;
+}
+
+.panel button:hover {
+  background: var(--yellow);
+}
+
+#ui button:focus-visible {
+  outline: 3px solid var(--ink);
+  outline-offset: 3px;
+}
+
+/* ---------- While playing ---------- */
+
+#objective, #top-right, #hint, #controls {
   position: absolute;
-  top: 24px;
+}
+
+#ui #objective {
+  top: 20px;
+  left: 20px;
+  max-width: 300px;
+  padding: 16px 22px;
+}
+
+#top-right {
+  top: 20px;
+  right: 20px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+#friends {
+  display: flex;
+  gap: 8px;
+}
+
+#friends svg {
+  display: block;
+  width: 42px;
+}
+
+#pause-button {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 6px;
+  width: 58px;
+  height: 58px;
+}
+
+#pause-button span {
+  width: 6px;
+  height: 20px;
+  border-radius: 3px;
+  background: var(--ink);
+}
+
+#ui #hint {
+  top: 110px;
   left: 50%;
   transform: translateX(-50%);
-  margin: 0;
-  padding: 12px 20px;
-  border: 2px dashed #b98a6a;
-  border-radius: 12px;
-  background: #fdf6e6;
-  color: #5b4636;
-  font: 20px Georgia, serif;
+  width: max-content; /* one line, unless the window is very narrow */
+  max-width: 90vw;
+  padding: 16px 26px;
+  background: #fbe7b2;
+  font-size: 24px;
+  text-align: center;
 }
 
-#message:empty {
+#hint:empty {
   display: none;
+}
+
+#ui #controls {
+  bottom: 14px;
+  left: 20px;
+  display: flex;
+  gap: 20px;
+  padding: 12px 20px;
+  font-size: 16px;
+}
+
+/* ---------- Title and panels ---------- */
+
+.screen {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  overflow: auto;
+  padding: 20px;
+  background: rgb(239 227 203 / 60%);
+}
+
+/* Auto margins centre the content, but still let a tiny window scroll to all of it. */
+#ui .screen > :first-child {
+  margin-top: auto;
+}
+
+#ui .screen > :last-child {
+  margin-bottom: auto;
+}
+
+.panel {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  max-width: 460px;
+  padding: 34px 44px;
+  text-align: center;
+}
+
+#ui .panel h2 {
+  font-size: 34px;
+  line-height: 1.15;
+}
+
+.small {
+  font-size: 17px;
+}
+
+.key-list {
+  display: grid;
+  gap: 6px;
+  font-size: 18px;
+}
+
+.key-list li {
+  display: flex;
+  justify-content: space-between;
+  gap: 32px;
+}
+
+/* The title: every letter is its own patch of fabric. */
+#ui h1 {
+  display: flex;
+  margin-bottom: 26px;
+  font-size: clamp(34px, 8vw, 84px);
+  line-height: 1;
+}
+
+h1 span {
+  width: 1.12em;
+  padding: 0.12em 0;
+  border-radius: 0.12em;
+  background: var(--sage);
+  outline: 2px dashed rgb(84 64 47 / 55%);
+  outline-offset: -6px;
+  box-shadow: 0 4px 10px rgb(84 64 47 / 25%);
+  text-align: center;
+  transform: rotate(-3deg);
+}
+
+h1 span:nth-child(even) {
+  transform: translateY(0.07em) rotate(2deg);
+}
+
+h1 span:nth-child(5n + 2) { background: var(--pink); }
+h1 span:nth-child(5n + 3) { background: var(--yellow); }
+h1 span:nth-child(5n + 4) { background: var(--blue); }
+h1 span:nth-child(5n + 5) { background: var(--terracotta); }
+
+/* ---------- The new friend ---------- */
+
+#new-friend svg {
+  display: block;
+  width: 130px;
+  margin: 26px 0 6px;
+  transform-origin: bottom;
+  animation: bounce 0.9s infinite;
+}
+
+@keyframes bounce {
+  0%, 100% { transform: scale(1.1, 0.88); animation-timing-function: ease-out; }
+  20% { transform: scale(0.95, 1.06); animation-timing-function: ease-out; }
+  50% { transform: translateY(-26px); animation-timing-function: ease-in; }
+  80% { transform: scale(0.95, 1.06); animation-timing-function: ease-in; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #new-friend svg { animation: none; }
 }

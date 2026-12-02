@@ -14,9 +14,10 @@ const MOVE_KEYS = {
   KeyD: 'right', ArrowRight: 'right',
 };
 
-export function createInput(target, { onUndo, onRestart }) {
-  let waitingTaps = []; // directions of taps that haven't been played yet, oldest first
-  let held = [];        // move keys being held down, newest last
+export function createInput(target, { onUndo, onRestart, onPause }) {
+  let isEnabled = false; // moving and undoing only work while the game is being played
+  let waitingTaps = [];  // directions of taps that haven't been played yet, oldest first
+  let held = [];         // move keys being held down, newest last
 
   function clear() {
     waitingTaps = [];
@@ -26,6 +27,11 @@ export function createInput(target, { onUndo, onRestart }) {
   target.addEventListener('keydown', (event) => {
     if (event.ctrlKey || event.metaKey || event.altKey) return; // leave Ctrl+R and friends alone
 
+    // These two also do something on some panels, so the game decides.
+    if (event.code === 'KeyR' && !event.repeat) onRestart();
+    if (event.code === 'Escape' && !event.repeat) onPause();
+
+    if (!isEnabled) return;
     const direction = MOVE_KEYS[event.code];
     if (direction) {
       event.preventDefault(); // the arrow keys would scroll the page
@@ -35,8 +41,6 @@ export function createInput(target, { onUndo, onRestart }) {
       held.push({ code: event.code, direction, since: event.timeStamp });
     } else if (event.code === 'KeyZ') {
       onUndo(); // holding Z keeps undoing
-    } else if (event.code === 'KeyR' && !event.repeat) {
-      onRestart();
     }
   });
 
@@ -49,6 +53,12 @@ export function createInput(target, { onUndo, onRestart }) {
 
   return {
     clear,
+
+    // Turning it on or off also forgets every key, so nothing carries over between screens.
+    setEnabled(value) {
+      isEnabled = value;
+      clear();
+    },
 
     // The next move to play, or null. "now" is the time in ms, on the same clock as key events.
     next(now) {

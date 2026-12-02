@@ -26,6 +26,7 @@ Extras you can add to the address:
 - `W` `A` `S` `D` or the arrow keys: move
 - `Z`: undo
 - `R`: restart
+- `Esc`: pause
 
 ## Test the rules
 
@@ -41,3 +42,4 @@ The rules are in `src/game/rules.js`, the level maps in `src/game/levels.js`, an
 
 - [Three.js](https://threejs.org) 0.187.0 is in `vendor/three/` (MIT licence, see `vendor/three/LICENSE`).
 - The Draco decoder is in `vendor/draco/` (Apache 2.0 licence). It came with the same Three.js release.
+- The Patrick Hand font is in `fonts/` (Open Font License, see `fonts/patrick_hand_license.txt`).
