@@ -1,0 +1,19 @@
+html, body {
+  margin: 0;
+  height: 100%;
+  overflow: hidden;
+  background: #efe3cb; /* warm cream, shown until the 3D scene is ready */
+}
+
+#game {
+  display: block;
+  width: 100vw;
+  height: 100vh;
+}
+
+/* UI cards will sit on top of the canvas in here (Stage 3). */
+#ui {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+}

@@ -1,0 +1,4 @@
+# OS clutter, never part of the game
+node_modules/
+.DS_Store
+Thumbs.db
