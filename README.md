@@ -19,6 +19,13 @@ If you change a file and don't see the difference, press `Ctrl+F5`. That reloads
 Extras you can add to the address:
 
 - `?ortho` shows a completely flat view
+- `?debug` shows the grid
+
+## Controls
+
+- `W` `A` `S` `D` or the arrow keys: move
+- `Z`: undo
+- `R`: restart
 
 ## Test the rules
 

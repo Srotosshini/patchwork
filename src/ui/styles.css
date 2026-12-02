@@ -11,9 +11,28 @@ html, body {
   height: 100vh;
 }
 
-/* UI cards will sit on top of the canvas in here (Stage 3). */
+/* Everything in here sits on top of the canvas. */
 #ui {
   position: fixed;
   inset: 0;
   pointer-events: none;
+}
+
+/* A plain message card. The real panels come in Stage 3. */
+#message {
+  position: absolute;
+  top: 24px;
+  left: 50%;
+  transform: translateX(-50%);
+  margin: 0;
+  padding: 12px 20px;
+  border: 2px dashed #b98a6a;
+  border-radius: 12px;
+  background: #fdf6e6;
+  color: #5b4636;
+  font: 20px Georgia, serif;
+}
+
+#message:empty {
+  display: none;
 }

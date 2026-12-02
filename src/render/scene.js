@@ -1,4 +1,4 @@
-// The 3D stage: renderer, camera and debug grid.
+// The 3D stage: renderer, camera, lights and debug grid.
 //
 // One tile is one unit. Tile (x, y) is centred on the point (x, y, 0), so it
 // covers x-0.5..x+0.5 and y-0.5..y+0.5. The camera looks straight at it from +Z.
@@ -16,6 +16,11 @@ export function createStage(canvas, { ortho = false } = {}) {
 
   const scene = new THREE.Scene();
   scene.background = new THREE.Color('#efe3cb');
+
+  // Simple lights for now: soft light everywhere, and a warm one from the upper right.
+  const sun = new THREE.DirectionalLight('#ffe9c4', 2);
+  sun.position.set(6, 8, 10);
+  scene.add(new THREE.HemisphereLight('#fff6e6', '#b8a58c', 2), sun);
 
   const camera = ortho
     ? new THREE.OrthographicCamera(-1, 1, 1, -1, 0.1, 200)
@@ -92,6 +97,7 @@ export function createDebugGrid(width, height) {
 
   const grid = new THREE.Group();
   grid.add(makeLines(inner, '#b9a988'), makeLines(outline, '#6f5640'));
+  grid.position.z = TILE_FRONT + 0.01; // just in front of the tiles
   return grid;
 }
 
