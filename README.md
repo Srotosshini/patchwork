@@ -20,6 +20,16 @@ Extras you can add to the address:
 
 - `?ortho` shows a completely flat view
 
+## Test the rules
+
+You need [Node.js](https://nodejs.org), but nothing has to be installed with it:
+
+```
+npm test
+```
+
+The rules are in `src/game/rules.js`, the level maps in `src/game/levels.js`, and undo and restart in `src/game/state.js`. None of them use any graphics.
+
 ## Third-party code
 
 - [Three.js](https://threejs.org) 0.187.0 is in `vendor/three/` (MIT licence, see `vendor/three/LICENSE`).

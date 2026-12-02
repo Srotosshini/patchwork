@@ -1,17 +1,16 @@
-// Starts the game. For now (Stage 0) it only shows an empty scene with a debug grid.
+// Starts the game. For now it only shows an empty scene with a grid the size of Level 1.
+// Drawing and playing the level comes in Stage 2.
 
+import { LEVELS } from './game/levels.js';
 import { createStage, createDebugGrid } from './render/scene.js';
-
-// Level 1 is 19 tiles wide and 11 tiles high.
-const WIDTH = 19;
-const HEIGHT = 11;
 
 // Add ?ortho to the address for a completely flat view.
 const options = new URLSearchParams(window.location.search);
+const level = LEVELS[0];
 
 const stage = createStage(document.getElementById('game'), { ortho: options.has('ortho') });
-stage.setLevelSize(WIDTH, HEIGHT);
-stage.scene.add(createDebugGrid(WIDTH, HEIGHT));
+stage.setLevelSize(level.width, level.height);
+stage.scene.add(createDebugGrid(level.width, level.height));
 
 function frame() {
   stage.render();
