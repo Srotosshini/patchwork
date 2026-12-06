@@ -101,4 +101,16 @@ The same spool, awake. Its bottom and top need to be flat so friends can stack. 
 
 ---
 
-The other friends (ribbon, safety pin, bead, thimble) come with their levels. I'll add their prompts here then.
+## friend_ribbon_object.glb
+The Level 3 item: a lifeless ribbon bow, also the small copy carried above the Worm. **Fits:** 0.9 cube, standing on the floor. **Faces:** the camera.
+
+> A single soft dusty pink satin ribbon tied in a neat bow, standing upright with its two tails hanging down, a small knot in the middle. It has no face. Cozy hand-painted storybook style, warm soft colours, matte. Seen straight from the front, centred, on a plain light grey background, no shadow, no text.
+
+## friend_ribbon_alive.glb
+The same ribbon, awake. Its bottom and top need to be flat so friends can stack. **Fits:** 0.9 cube, standing on the floor. **Faces:** the camera.
+
+> A single cute living dusty pink ribbon bow character, with a round knot in the middle that has two small shiny black eyes, a happy smile and soft pink cheeks, the bow loops like little arms, and two short ribbon tails as feet. It has a flat bottom and a flat top so it could be stacked. Cozy hand-painted storybook style, warm soft colours, matte. Seen straight from the front, centred, on a plain light grey background, no shadow, no text.
+
+---
+
+The other friends (safety pin, bead, thimble) come with their levels. I'll add their prompts here then.

@@ -75,4 +75,24 @@ export const LEVELS = [
       '###################',
     ],
   }),
+
+  // Level 3: two crates, two jobs. The first must cover the thorns, but the only space behind
+  // it is over a pit: hang out over the pit to push it. The second, on the tower, becomes the
+  // step that lets the Worm stretch across to the goal wall. The ribbon is down in the gap, so
+  // that crate has to be moved back and set up again. Without either crate it can't be won.
+  parseLevel({
+    friend: 'ribbon',
+    itemName: 'ribbon',
+    rows: [
+      '..................',
+      '..................',
+      '..................',
+      '..................',
+      '.................G',
+      '...........C...###',
+      '....#......##..###',
+      '...S#.C.^..##.I###',
+      '#####.############',
+    ],
+  }),
 ];

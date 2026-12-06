@@ -27,6 +27,17 @@ const FRIEND_ICONS = {
       <path d="M42 56 Q50 64 58 56" fill="none" stroke="#2e2433" stroke-width="3.5" stroke-linecap="round"/>
       <circle cx="32" cy="58" r="4.5" fill="#f2c6c0"/><circle cx="68" cy="58" r="4.5" fill="#f2c6c0"/>
     </svg>`,
+  ribbon: `
+    <svg viewBox="0 0 100 100" role="img" aria-label="Ribbon friend">
+      <path d="M50 46 L12 22 Q4 46 12 70 Z" fill="#e07a8a"/>
+      <path d="M50 46 L88 22 Q96 46 88 70 Z" fill="#e07a8a"/>
+      <path d="M44 56 L30 94 L42 88 L48 60 Z" fill="#c95f71"/>
+      <path d="M56 56 L70 94 L58 88 L52 60 Z" fill="#c95f71"/>
+      <circle cx="50" cy="48" r="17" fill="#ef9aa6"/>
+      <circle cx="44" cy="45" r="3.5" fill="#2e2433"/><circle cx="56" cy="45" r="3.5" fill="#2e2433"/>
+      <path d="M44 52 Q50 58 56 52" fill="none" stroke="#2e2433" stroke-width="3" stroke-linecap="round"/>
+      <circle cx="38" cy="52" r="3" fill="#f7c9c4"/><circle cx="62" cy="52" r="3" fill="#f7c9c4"/>
+    </svg>`,
 };
 
 // "actions" has one function for each data-action in index.html, for example actions.play().
