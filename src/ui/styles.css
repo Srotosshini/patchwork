@@ -103,8 +103,13 @@ button {
   box-shadow: 0 3px 0 #b97c5d;
 }
 
-.panel button:hover {
+.panel button:hover:enabled {
   background: var(--yellow);
+}
+
+.panel button:disabled {
+  opacity: 0.5;
+  cursor: wait;
 }
 
 #ui button:focus-visible {
@@ -285,4 +290,60 @@ h1 span:nth-child(5n + 5) { background: var(--terracotta); }
 
 @media (prefers-reduced-motion: reduce) {
   #new-friend svg { animation: none; }
+}
+
+/* ---------- The asset viewer (#assets) ---------- */
+
+/* The page scrolls over the canvas, which draws each model where its card is. */
+#asset-viewer {
+  position: fixed;
+  inset: 0;
+  overflow: auto;
+  padding: 24px 32px;
+  color: var(--ink);
+  font: 18px/1.3 'Patrick Hand', cursive;
+}
+
+#asset-viewer h1 {
+  margin: 0 0 4px;
+  font-size: 34px;
+  font-weight: normal;
+}
+
+#asset-viewer .cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 18px;
+  margin-top: 18px;
+}
+
+#asset-viewer figure {
+  margin: 0;
+  border-radius: 12px;
+  outline: 2px dashed var(--stitch);
+  outline-offset: -5px;
+}
+
+#asset-viewer .view {
+  aspect-ratio: 1;
+}
+
+#asset-viewer figcaption {
+  display: flex;
+  flex-direction: column;
+  padding: 0 14px 14px;
+  font-size: 16px;
+}
+
+#asset-viewer b {
+  font-weight: normal;
+  font-size: 18px;
+}
+
+#asset-viewer .model {
+  color: #4f7044;
+}
+
+#asset-viewer .placeholder {
+  color: #a0603f;
 }

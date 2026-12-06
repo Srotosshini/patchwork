@@ -46,6 +46,11 @@ export function createUI(actions) {
       document.querySelector(`[data-screen="${name}"] .main-button:not([hidden])`)?.focus();
     },
 
+    // Lets Play be pressed, once everything has loaded.
+    setReady() {
+      document.querySelector('[data-action="play"]').disabled = false;
+    },
+
     setObjective: (text) => setText('objective', text),
     setHint: (text) => setText('hint', text),
     setGameOverText: (text) => setText('gameover-text', text),

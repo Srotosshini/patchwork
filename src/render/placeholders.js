@@ -75,7 +75,7 @@ export function createCreationSpot() {
 }
 
 // A round blue button with four holes, facing the camera.
-export function createButton() {
+function createButton() {
   const radius = 0.45;
   const disc = mesh(new THREE.CylinderGeometry(radius, radius, 0.16, 32), '#5f86c4');
   disc.rotation.x = Math.PI / 2;
@@ -87,6 +87,39 @@ export function createButton() {
   }
   button.position.y = FLOOR + radius;
   return group(button);
+}
+
+// A simple shape for each friend's craft object, sitting on the floor of its tile.
+const FRIEND_SHAPES = {
+  button: createButton,
+  spool: () => group(
+    mesh(new THREE.CylinderGeometry(0.42, 0.42, 0.12, 24), '#c99a6b', 0, FLOOR + 0.06),
+    mesh(new THREE.CylinderGeometry(0.3, 0.3, 0.66, 24), '#d27a8c', 0, FLOOR + 0.45),
+    mesh(new THREE.CylinderGeometry(0.42, 0.42, 0.12, 24), '#c99a6b', 0, FLOOR + 0.84),
+  ),
+  ribbon: () => group(
+    mesh(new THREE.BoxGeometry(0.8, 0.5, 0.2), '#e07a8a', 0, FLOOR + 0.45),
+    mesh(new THREE.BoxGeometry(0.22, 0.9, 0.24), '#c95f71', 0, FLOOR + 0.45),
+  ),
+  safetypin: () => group(
+    mesh(new THREE.CapsuleGeometry(0.1, 0.6, 6, 12), '#b9c2c9', -0.15, FLOOR + 0.45),
+    mesh(new THREE.CapsuleGeometry(0.1, 0.6, 6, 12), '#b9c2c9', 0.15, FLOOR + 0.45),
+    mesh(new THREE.BoxGeometry(0.46, 0.16, 0.24), '#e3b65a', 0, FLOOR + 0.82),
+  ),
+  bead: () => mesh(new THREE.SphereGeometry(0.42, 24, 16), '#8fbf9a', 0, FLOOR + 0.43),
+  thimble: () => mesh(new THREE.CylinderGeometry(0.3, 0.4, 0.86, 24), '#c8b07a', 0, FLOOR + 0.43),
+};
+
+// A friend's craft object, or (alive) the same shape with a face.
+export function createFriend(name, alive = false) {
+  const friend = group(FRIEND_SHAPES[name]());
+  if (alive) {
+    friend.add(
+      mesh(new THREE.SphereGeometry(0.06, 12, 12), '#2e2433', -0.14, 0, 0.47),
+      mesh(new THREE.SphereGeometry(0.06, 12, 12), '#2e2433', 0.14, 0, 0.47),
+    );
+  }
+  return friend;
 }
 
 export function createWormHead() {

@@ -1,0 +1,61 @@
+# Models to make with Tripo AI
+
+These are the models the game uses now. Until a file exists, the game shows a coloured placeholder, so make them in any order.
+
+**How to make each one**
+
+1. Paste the prompt into ChatGPT to get a reference image.
+2. In Tripo AI, use image to 3D with textures on. Keep it under 50,000 triangles.
+3. Export it as GLB, with no base or stand under the object.
+4. Save it in `models/` with exactly the file name shown: all lowercase, with underscores.
+5. Open the game with `#assets` at the end of the address (for example http://localhost:8080/#assets) and check that it shows in green, fits its box and faces you.
+
+Every model is shrunk or grown to fit by the game, so its size in Tripo doesn't matter. If one faces the wrong way, tell me and I'll turn it in `src/render/assets.config.js`.
+
+The style line at the end of every prompt keeps them matching `reference/concept.png`.
+
+---
+
+## worm_head.glb
+The Worm's head, with its face. **Fits:** 1 × 1 × 1 tile, centred. **Faces:** the camera.
+
+> A single cute plush caterpillar head, round like a soft ball, pale lilac felt with visible hand stitching, two small shiny black eyes, a tiny smile, soft pink cheeks and two very short stubby antennae. Only the head, no body. Cozy hand-painted storybook style, warm soft colours, matte fabric texture. Seen straight from the front, centred, on a plain light grey background, no shadow, no text.
+
+## worm_body.glb
+One body segment, used for the middle and the tail. **Fits:** 0.9 × 0.9 × 0.9, centred. **Faces:** the camera (any side works).
+
+> A single plush caterpillar body segment, a soft round felt ball in pale lilac, slightly darker than a pastel lilac, with a visible stitched seam around its middle and a few tiny embroidered dots. No face, no legs. Cozy hand-painted storybook style, warm soft colours, matte fabric texture. Seen straight from the front, centred, on a plain light grey background, no shadow, no text.
+
+## crate.glb
+The pushable crate. It must look lighter and newer than the ground. **Fits:** 0.94 cube, standing on the floor. **Faces:** the camera.
+
+> A single small wooden crate made of light honey-coloured pine planks, with a diagonal brace on the front, a few nail heads and slightly rounded edges. It looks like it could be pushed. Cozy hand-painted storybook style, warm soft colours, matte painted wood. Seen straight from the front, centred, on a plain light grey background, no shadow, no text.
+
+## thorns.glb
+One tile of thorny vine. It is stretched sideways, so ends that are cut off cleanly join up best. **Fits:** 1 wide × 0.6 high × 0.8 deep, on the floor. **Faces:** the camera.
+
+> A single short horizontal strip of twisted dark green bramble vine, low and wide, covered in sharp spikes with clearly red tips. It looks dangerous but not scary. It has no flowers and no soft leaves, and its ends are cut off cleanly. Cozy hand-painted storybook style, warm soft colours, matte. Seen straight from the front, centred, on a plain light grey background, no shadow, no text.
+
+## creation_spot.glb
+The Creation Spot: an embroidery hoop on a small easel. The game adds the glow itself. **Fits:** 1.2 wide × 1.5 high × 0.6 deep, on the floor. **Faces:** the camera (the round fabric face toward you).
+
+> A single wooden embroidery hoop standing upright on a small wooden easel, with cream linen fabric stretched in the hoop and a simple embroidered flower with two leaves in the middle. Warm golden wood. Cozy hand-painted storybook style, warm soft colours, matte. Seen straight from the front, centred, on a plain light grey background, no shadow, no text.
+
+## platform_block.glb
+One ground tile. It must be a clean cube, or the game swaps it for a plain box with its texture. **Fits:** exactly 1 × 1 × 1, centred. **Faces:** the camera.
+
+> A single perfect cube block made of old weathered dark brown wooden planks, with soft green moss growing along the top edge and a few iron corner brackets. It has straight sides and sharp corners, like one building block. Cozy hand-painted storybook style, warm soft colours, matte painted wood. Seen straight from the front, centred, on a plain light grey background, no shadow, no text.
+
+## friend_button_object.glb
+The Level 1 item: a lifeless sewing button. It is also the small copy that floats above the Worm's head. **Fits:** 0.9 cube, standing on the floor. **Faces:** the camera (the holes toward you).
+
+> A single large round sewing button standing upright on its edge, soft cornflower blue, with four holes, a raised rim and a slightly worn painted look. It has no face. Cozy hand-painted storybook style, warm soft colours, matte. Seen straight from the front, centred, on a plain light grey background, no shadow, no text.
+
+## friend_button_alive.glb
+The same button, awake, as the friend on the win screen. Friends stack up at the end, so its bottom and top need to be flat. **Fits:** 0.9 cube, standing on the floor. **Faces:** the camera.
+
+> A single cute living sewing button character, round and cornflower blue with four holes near the top, two small shiny black eyes, a happy smile, soft pink cheeks and tiny stubby feet. It has a flat bottom and a flat top so it could be stacked. Cozy hand-painted storybook style, warm soft colours, matte. Seen straight from the front, centred, on a plain light grey background, no shadow, no text.
+
+---
+
+The other friends (spool, ribbon, safety pin, bead, thimble) come with their levels in Stage 6. I'll add their prompts here then.

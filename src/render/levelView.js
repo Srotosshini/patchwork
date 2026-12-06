@@ -3,9 +3,6 @@
 
 import * as THREE from 'three';
 import { tileAt } from '../game/rules.js';
-import {
-  createGround, createCrate, createThorns, createCreationSpot, createButton, createWormHead, createWormBody,
-} from './placeholders.js';
 
 const STEP_MS = 110;         // how long one step takes
 const GRAVITY = 70;          // how fast falling speeds up, in tiles per second per second
@@ -15,7 +12,8 @@ const TAIL_SCALE = 0.9;
 const CARRIED_SCALE = 0.45;
 const CARRIED_HEIGHT = 0.85; // how far the carried item floats above the middle of the head
 
-export function createLevelView(level) {
+// "assets" comes from loadAssets() in assets.js.
+export function createLevelView(level, assets) {
   const root = new THREE.Group();
 
   const addAt = (object, { x, y }) => {
@@ -28,16 +26,16 @@ export function createLevelView(level) {
   for (let y = 0; y < level.height; y++) {
     for (let x = 0; x < level.width; x++) {
       const tile = tileAt(level, x, y);
-      if (tile === '#') addAt(createGround(), { x, y });
-      if (tile === '^') addAt(createThorns(), { x, y });
+      if (tile === '#') addAt(assets.create('platform_block'), { x, y });
+      if (tile === '^') addAt(assets.create('thorns'), { x, y });
     }
   }
-  addAt(createCreationSpot(), level.goal);
+  addAt(assets.create('creation_spot'), level.goal);
 
   // Things that do.
-  const item = addAt(createButton(), level.item);
-  const crates = level.crates.map((place) => addAt(createCrate(), place));
-  const worm = [createWormHead(), createWormBody(), createWormBody()]; // head first
+  const item = addAt(assets.create(`friend_${level.friend}_object`), level.item);
+  const crates = level.crates.map((place) => addAt(assets.create('crate'), place));
+  const worm = [assets.create('worm_head'), assets.create('worm_body'), assets.create('worm_body')]; // head first
   worm[2].scale.setScalar(TAIL_SCALE);
   root.add(...worm);
 

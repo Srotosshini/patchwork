@@ -19,7 +19,8 @@ If you change a file and don't see the difference, press `Ctrl+F5`. That reloads
 Extras you can add to the address:
 
 - `?ortho` shows a completely flat view
-- `?debug` shows the grid
+- `?debug` shows the grid, each tile's coordinates and a box around every object
+- `#assets` (at the very end) opens the asset viewer, which shows every 3D model in its 1-tile box
 
 ## Controls
 
@@ -27,6 +28,14 @@ Extras you can add to the address:
 - `Z`: undo
 - `R`: restart
 - `Esc`: pause
+
+## Add or replace a 3D model
+
+1. Save the GLB file in `models/` with its exact name, all lowercase (the names are in `src/render/assets.config.js`, and prompts for making them are in `reference/model_prompts.md`).
+2. Open the asset viewer (`#assets`) and check that it shows in green, fits its box and faces you.
+3. If it faces the wrong way or sits a little off, change `rotY`, `scaleMul` or `offset` for it in `src/render/assets.config.js`.
+
+Any model that's missing or won't load is replaced by a coloured placeholder, with a warning in the browser console (F12).
 
 ## Test the rules
 
