@@ -58,4 +58,35 @@ The same button, awake, as the friend on the win screen. Friends stack up at the
 
 ---
 
+## Background props (optional, make these last)
+
+These sit behind the level as scenery. The game fades them a little so they never compete with the Worm. Keep every leaf soft and round: **no spikes or thorny shapes in decor**, so nobody mistakes a plant for thorns.
+
+## decor_plant.glb
+A potted plant on the floor. **Fits:** 1.4 wide × 1.8 high × 1.4 deep, centred. **Faces:** the camera.
+
+> A single small terracotta flower pot with a soft bushy houseplant of round, smooth sage-green leaves, no spikes and no flowers. Cozy hand-painted storybook style, warm soft colours, matte. Seen straight from the front, centred, on a plain light grey background, no shadow, no text.
+
+## decor_hanging_plant.glb
+A hanging pot with trailing leaves (the game draws the cord above it). **Fits:** 1.2 wide × 2 high × 1.2 deep, centred. **Faces:** the camera.
+
+> A single small round terracotta hanging pot with long trailing strands of small round sage-green leaves spilling down below it, no rope and no spikes. Cozy hand-painted storybook style, warm soft colours, matte. Seen straight from the front, centred, on a plain light grey background, no shadow, no text.
+
+## decor_shelf.glb
+A wall shelf with craft jars and spools. **Fits:** 3 wide × 1.6 high × 0.8 deep, centred. **Faces:** the camera.
+
+> A single long wooden wall shelf, weathered brown wood, holding a row of glass jars with buttons, a few spools of thread in dusty pink and soft blue, and a small round-leaved plant. Cozy hand-painted storybook style, warm soft colours, matte. Seen straight from the front, centred, on a plain light grey background, no shadow, no text.
+
+## decor_lamp.glb
+A hanging lamp shade (the game draws the cord above it). **Fits:** 1.2 wide × 1.4 high × 1.2 deep, centred. **Faces:** the camera.
+
+> A single old enamel pendant lamp shade in muted moss green, dome shaped, with a warm glowing bulb underneath and a short metal fitting on top, no cord. Cozy hand-painted storybook style, warm soft colours, matte. Seen straight from the front, centred, on a plain light grey background, no shadow, no text.
+
+## decor_frame.glb
+A framed embroidery sampler on the wall. It is very thin. **Fits:** 1.4 wide × 1.8 high × 0.15 deep, centred. **Faces:** the camera.
+
+> A single small rectangular wooden picture frame holding cream linen with a simple cross-stitch flower embroidered in dusty pink and sage green. Flat, seen straight from the front. Cozy hand-painted storybook style, warm soft colours, matte. Centred, on a plain light grey background, no shadow, no text.
+
+---
+
 The other friends (spool, ribbon, safety pin, bead, thimble) come with their levels in Stage 6. I'll add their prompts here then.

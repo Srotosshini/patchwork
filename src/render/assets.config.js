@@ -14,6 +14,7 @@
 
 import {
   createWormHead, createWormBody, createCrate, createThorns, createCreationSpot, createGround, createFriend,
+  createDecorPlant, createDecorHangingPlant, createDecorShelf, createDecorLamp, createDecorFrame,
 } from './placeholders.js';
 
 export const FRIENDS = ['button', 'spool', 'ribbon', 'safetypin', 'bead', 'thimble'];
@@ -25,6 +26,13 @@ export const ASSETS = {
   thorns: { fit: [1, 0.6, 0.8], anchor: 'bottom', stretch: 'x', placeholder: createThorns },
   creation_spot: { fit: [1.2, 1.5, 0.6], anchor: 'bottom', placeholder: createCreationSpot },
   platform_block: { fit: [1, 1, 1], anchor: 'center', stretch: 'all', mustBeCube: true, placeholder: createGround },
+
+  // Background props. They sit behind the level (backdrop.js says where), never on the grid.
+  decor_plant: { fit: [1.4, 1.8, 1.4], placeholder: createDecorPlant },
+  decor_hanging_plant: { fit: [1.2, 2, 1.2], placeholder: createDecorHangingPlant },
+  decor_shelf: { fit: [3, 1.6, 0.8], placeholder: createDecorShelf },
+  decor_lamp: { fit: [1.2, 1.4, 1.2], placeholder: createDecorLamp },
+  decor_frame: { fit: [1.4, 1.8, 0.15], placeholder: createDecorFrame },
 };
 
 // Two models per friend: the lifeless craft object (also the carried item) and the awake friend.

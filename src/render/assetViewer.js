@@ -11,6 +11,7 @@ const TURN_DEGREES = 25; // how far each model swings left and right, to show it
 
 const canvas = document.getElementById('game');
 document.getElementById('ui').hidden = true;
+document.getElementById('vignette').hidden = true;
 
 const page = document.createElement('div');
 page.id = 'asset-viewer';

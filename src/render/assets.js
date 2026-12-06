@@ -19,7 +19,7 @@ export async function loadAssets(config = ASSETS) {
   const loader = new GLTFLoader()
     .setDRACOLoader(new DRACOLoader().setDecoderPath('./vendor/draco/'))
     .setMeshoptDecoder(MeshoptDecoder);
-  const available = await findModelFiles();
+  const available = await listFolder(MODELS_FOLDER, '.glb');
 
   const names = Object.keys(config);
   const list = await Promise.all(names.map((name) => loadOne(name, { ...DEFAULTS, ...config[name] }, loader, available)));
@@ -40,15 +40,16 @@ export async function loadAssets(config = ASSETS) {
   };
 }
 
-// Asks the local web server which files are in models/, so missing ones aren't requested
-// (each missing request shows up as an error in the console). Returns null if the server
-// won't say, for example on GitHub Pages. Then every model is simply tried.
-async function findModelFiles() {
+// Asks the local web server which files with this ending are in a folder, so missing ones
+// aren't requested (each missing request shows up as an error in the console). Returns null if
+// the server won't say, for example on GitHub Pages. Then every file is simply tried.
+export async function listFolder(folder, ending) {
   try {
-    const response = await fetch(MODELS_FOLDER);
+    const response = await fetch(folder);
     if (!response.ok || !response.headers.get('content-type')?.includes('text/html')) return null;
     const page = await response.text();
-    return new Set([...page.matchAll(/href="([^"?#]+\.glb)"/gi)].map((match) => decodeURIComponent(match[1])));
+    const names = [...page.matchAll(/href="([^"?#]+)"/gi)].map((match) => decodeURIComponent(match[1]));
+    return new Set(names.filter((name) => name.toLowerCase().endsWith(ending)));
   } catch {
     return null;
   }

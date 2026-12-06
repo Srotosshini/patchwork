@@ -37,6 +37,10 @@ Extras you can add to the address:
 
 Any model that's missing or won't load is replaced by a coloured placeholder, with a warning in the browser console (F12).
 
+## Change the back wall
+
+Save a picture as `backdrop/wall.png` and it replaces the painted wall behind the room. Keep it soft and not too busy, so the level stays easy to read. Without it, a warm painted gradient is drawn instead.
+
 ## Test the rules
 
 You need [Node.js](https://nodejs.org), but nothing has to be installed with it:

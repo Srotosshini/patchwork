@@ -13,6 +13,7 @@ import { createInput } from './input.js';
 import { createStage } from './render/scene.js';
 import { loadAssets } from './render/assets.js';
 import { createLevelView } from './render/levelView.js';
+import { createBackdrop } from './render/backdrop.js';
 import { createDebugOverlay } from './render/debug.js';
 import { createHints } from './ui/hints.js';
 import { createUI } from './ui/ui.js';
@@ -33,6 +34,7 @@ let screen = 'title';
 let levelIndex = 0;
 let game;         // the rules side of the current level
 let view;         // the picture side of it
+let backdrop;     // the room behind it
 let debug = null; // the ?debug overlay
 let endedFor = 0; // how long ago the level was won or lost, in ms
 const friends = new Set(); // everyone awakened so far
@@ -73,16 +75,17 @@ function setScreen(name) {
 }
 
 function loadLevel(index) {
-  if (view) stage.scene.remove(view.root);
+  if (view) stage.scene.remove(view.root, backdrop.root);
   levelIndex = index;
   const level = LEVELS[index];
   game = createGame(level);
   view = createLevelView(level, assets);
+  backdrop = createBackdrop(level, assets);
   if (options.has('debug')) {
-    debug = createDebugOverlay(level, view.root.children);
+    debug = createDebugOverlay(level, view.objects);
     view.root.add(debug.root);
   }
-  stage.scene.add(view.root);
+  stage.scene.add(backdrop.root, view.root);
   stage.setLevelSize(level.width, level.height);
   hints.clear();
   showNow();
@@ -160,6 +163,10 @@ function frame(now) {
   lastTime = now;
 
   if (screen === 'playing') updatePlaying(ms, now);
+  // The room keeps living on every screen: breathing, glows, dust and the camera drift.
+  view.tick(ms, now);
+  backdrop.update(ms, now);
+  stage.update(ms, now, screen === 'title' ? null : view.focus);
   debug?.update();
   stage.render();
   requestAnimationFrame(frame);
