@@ -49,6 +49,12 @@ You need [Node.js](https://nodejs.org), but nothing has to be installed with it:
 npm test
 ```
 
+To check that every level can be won (and see the shortest solution), run:
+
+```
+npm run solve
+```
+
 The rules are in `src/game/rules.js`, the level maps in `src/game/levels.js`, and undo and restart in `src/game/state.js`. None of them use any graphics.
 
 ## Third-party code
