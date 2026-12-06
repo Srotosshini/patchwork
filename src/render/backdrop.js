@@ -24,8 +24,9 @@ function propPlaces({ width, height }) {
     ['decor_hanging_plant', left + 0.6, top - 1.6, -4.2, 0.8],
     ['decor_plant', left - 1.3, bottom + 0.6, -2.5, 1.2],
     ['decor_plant', right + 1.6, bottom + 0.4, -3, 1],
-    ['decor_plant', width * 0.42, top - 3.9, -5.2, 0.8],
   ];
+  // Props stay near the top and the sides: one in the middle could show through a tunnel
+  // and look like something in the Worm's way.
 }
 
 export function createBackdrop(level, assets) {

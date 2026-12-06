@@ -89,4 +89,16 @@ A framed embroidery sampler on the wall. It is very thin. **Fits:** 1.4 wide × 
 
 ---
 
-The other friends (spool, ribbon, safety pin, bead, thimble) come with their levels in Stage 6. I'll add their prompts here then.
+## friend_spool_object.glb
+The Level 2 item: a lifeless spool of thread, also the small copy carried above the Worm. **Fits:** 0.9 cube, standing on the floor. **Faces:** the camera.
+
+> A single wooden spool of thread standing upright, with round light wooden ends and dusty pink thread wound neatly around the middle, a loose thread end hanging down. It has no face. Cozy hand-painted storybook style, warm soft colours, matte. Seen straight from the front, centred, on a plain light grey background, no shadow, no text.
+
+## friend_spool_alive.glb
+The same spool, awake. Its bottom and top need to be flat so friends can stack. **Fits:** 0.9 cube, standing on the floor. **Faces:** the camera.
+
+> A single cute living wooden spool of thread character standing upright, with round light wooden ends, dusty pink thread wound around the middle, two small shiny black eyes and a happy smile on the thread, soft pink cheeks and tiny stubby feet. It has a flat bottom and a flat top so it could be stacked. Cozy hand-painted storybook style, warm soft colours, matte. Seen straight from the front, centred, on a plain light grey background, no shadow, no text.
+
+---
+
+The other friends (ribbon, safety pin, bead, thimble) come with their levels. I'll add their prompts here then.

@@ -15,6 +15,18 @@ const FRIEND_ICONS = {
       <path d="M41 64 Q50 73 59 64" fill="none" stroke="#2e2433" stroke-width="3.5" stroke-linecap="round"/>
       <circle cx="27" cy="65" r="5" fill="#e8bdb5"/><circle cx="73" cy="65" r="5" fill="#e8bdb5"/>
     </svg>`,
+  spool: `
+    <svg viewBox="0 0 100 100" role="img" aria-label="Spool friend">
+      <rect x="14" y="6" width="72" height="14" rx="6" fill="#c99a6b"/>
+      <rect x="24" y="20" width="52" height="60" fill="#d27a8c"/>
+      <g stroke="#b9606f" stroke-width="2.5">
+        <line x1="24" y1="30" x2="76" y2="30"/><line x1="24" y1="70" x2="76" y2="70"/>
+      </g>
+      <rect x="14" y="80" width="72" height="14" rx="6" fill="#c99a6b"/>
+      <circle cx="40" cy="47" r="5" fill="#2e2433"/><circle cx="60" cy="47" r="5" fill="#2e2433"/>
+      <path d="M42 56 Q50 64 58 56" fill="none" stroke="#2e2433" stroke-width="3.5" stroke-linecap="round"/>
+      <circle cx="32" cy="58" r="4.5" fill="#f2c6c0"/><circle cx="68" cy="58" r="4.5" fill="#f2c6c0"/>
+    </svg>`,
 };
 
 // "actions" has one function for each data-action in index.html, for example actions.play().
