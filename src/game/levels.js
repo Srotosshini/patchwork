@@ -53,22 +53,26 @@ export const LEVELS = [
     ],
   }),
 
-  // Level 2: in a tunnel one tile high the Worm can't turn around. Drop down the hole with S,
-  // grab the spool, and use the little nook above the shaft to turn back.
-  // Without the nook the solver says it can't be done, so the nook is the puzzle.
+  // Level 2: tunnels, and turning around where it's dangerous.
+  // The top tunnel's 3-wide thorn trench can't be bridged, so the way on is S down the hole
+  // (a one-way drop: 3 tiles is too high to climb back). Going right first strands you.
+  // The spool sits on one tile across a 2-wide thorn gap. The usual turn (up, right, down)
+  // lands on the thorns; up, right, right makes the Worm fall flat and hang safely instead.
+  // With the room above the spool only 2 wide the solver says it can't be won.
   parseLevel({
     friend: 'spool',
     itemName: 'spool',
     rows: [
-      '..................',
-      '..................',
-      '..................',
-      '......########....',
-      '...S..............',
-      '#########.####.G^^',
-      '########..####.###',
-      '########I......###',
-      '##################',
+      '...................',
+      '......#############',
+      '...S............G.#',
+      '#######.##^^^##.###',
+      '##...##.#####...###',
+      '##I...........#####',
+      '###^^##############',
+      '###################',
+      '###################',
+      '###################',
     ],
   }),
 ];
