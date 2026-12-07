@@ -123,6 +123,18 @@ The same safety pin, awake. Its bottom and top need to be flat so friends can st
 
 Tripo note: pick the result where the pin is thick enough to read as one solid shape. Very thin wire often comes out broken or full of holes.
 
+## friend_bead_object.glb
+The Level 5 item: a lifeless bead, also the small copy carried above the Worm. **Fits:** 0.9 cube, standing on the floor. **Faces:** the camera.
+
+> A single chunky round wooden bead painted honey yellow, slightly barrel shaped with a hole through the middle seen from the side, a little worn paint. It has no face. Cozy hand-painted storybook style, warm soft colours, matte. Seen straight from the front, centred, on a plain light grey background, no shadow, no text.
+
+## friend_bead_alive.glb
+The same bead, awake. Its bottom and top need to be flat so friends can stack. **Fits:** 0.9 cube, standing on the floor. **Faces:** the camera.
+
+> A single cute living honey yellow wooden bead character, barrel shaped with flat top and bottom, two small shiny black eyes, a happy smile and soft pink cheeks, tiny stubby feet, the threading hole showing on top like a little crown. Cozy hand-painted storybook style, warm soft colours, matte. Seen straight from the front, centred, on a plain light grey background, no shadow, no text.
+
+Tripo note: a bead is a simple shape, so it should come out clean. Check that the top really is flat, because the ending stacks the friends.
+
 ---
 
-The other friends (bead, thimble) come with their levels. I'll add their prompts here then.
+The last friend (thimble) comes with its level. I'll add its prompts here then.

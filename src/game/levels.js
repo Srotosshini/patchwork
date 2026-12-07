@@ -117,4 +117,31 @@ export const LEVELS = [
       '############..######',
     ],
   }),
+
+  // Level 5: the big climb. Three tiers, and each needs a crate stopped in exactly the right
+  // place. The Worm starts in a low tunnel, on the wrong side of the first crate: push it to the
+  // gap, climb over, hang down into the gap and push it back. The shelf crate must stop right at
+  // the shelf's edge; one push more drops it onto the first crate, and only Undo can save you.
+  // The bead waits at the very top, one tile past the Creation Spot. Without any one of the
+  // crates it can't be won.
+  parseLevel({
+    friend: 'bead',
+    itemName: 'bead',
+    rows: [
+      '..................', // spare air, so the turn at the top isn't under the HUD
+      '..................',
+      '..............GI..',
+      '............######',
+      '............######',
+      '..........C.######',
+      '........##########',
+      '........##########',
+      '..C.........######',
+      '..######....######',
+      '..######....######',
+      '...S....C...######',
+      '##########..######',
+      '##########..######',
+    ],
+  }),
 ];

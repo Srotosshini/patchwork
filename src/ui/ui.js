@@ -48,6 +48,18 @@ const FRIEND_ICONS = {
       <path d="M44 59 Q50 65 56 59" fill="none" stroke="#2e2433" stroke-width="3" stroke-linecap="round"/>
       <circle cx="36" cy="60" r="3" fill="#f2c6c0"/><circle cx="64" cy="60" r="3" fill="#f2c6c0"/>
     </svg>`,
+  bead: `
+    <svg viewBox="0 0 100 100" role="img" aria-label="Bead friend">
+      <path d="M24 18 Q8 50 24 82 L76 82 Q92 50 76 18 Z" fill="#e3b448"/>
+      <ellipse cx="50" cy="18" rx="26" ry="7" fill="#efc965"/>
+      <ellipse cx="50" cy="18" rx="9" ry="3" fill="#a87a24"/>
+      <g stroke="#c99a35" stroke-width="2.5" fill="none">
+        <path d="M18 34 Q50 40 82 34"/><path d="M18 68 Q50 74 82 68"/>
+      </g>
+      <circle cx="40" cy="48" r="5" fill="#2e2433"/><circle cx="60" cy="48" r="5" fill="#2e2433"/>
+      <path d="M42 57 Q50 65 58 57" fill="none" stroke="#2e2433" stroke-width="3.5" stroke-linecap="round"/>
+      <circle cx="31" cy="58" r="4.5" fill="#f2b8a8"/><circle cx="69" cy="58" r="4.5" fill="#f2b8a8"/>
+    </svg>`,
 };
 
 // "actions" has one function for each data-action in index.html, for example actions.play().
