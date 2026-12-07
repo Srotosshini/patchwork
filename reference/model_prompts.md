@@ -111,6 +111,18 @@ The same ribbon, awake. Its bottom and top need to be flat so friends can stack.
 
 > A single cute living dusty pink ribbon bow character, with a round knot in the middle that has two small shiny black eyes, a happy smile and soft pink cheeks, the bow loops like little arms, and two short ribbon tails as feet. It has a flat bottom and a flat top so it could be stacked. Cozy hand-painted storybook style, warm soft colours, matte. Seen straight from the front, centred, on a plain light grey background, no shadow, no text.
 
+## friend_safetypin_object.glb
+The Level 4 item: a lifeless safety pin, also the small copy carried above the Worm. **Fits:** 0.9 cube, standing on the floor. **Faces:** the camera.
+
+> A single closed silver safety pin standing upright on its round coiled end, slightly tarnished, with a small rounded clasp at the top. It has no face. Cozy hand-painted storybook style, warm soft colours, matte. Seen straight from the front, centred, on a plain light grey background, no shadow, no text.
+
+## friend_safetypin_alive.glb
+The same safety pin, awake. Its bottom and top need to be flat so friends can stack. **Fits:** 0.9 cube, standing on the floor. **Faces:** the camera.
+
+> A single cute living silver safety pin character standing upright, with a round coiled spring as little feet, two small shiny black eyes, a happy smile and soft pink cheeks on its wider middle, and its clasp like a little hat. It has a flat bottom and a flat top so it could be stacked. Cozy hand-painted storybook style, warm soft colours, matte. Seen straight from the front, centred, on a plain light grey background, no shadow, no text.
+
+Tripo note: pick the result where the pin is thick enough to read as one solid shape. Very thin wire often comes out broken or full of holes.
+
 ---
 
-The other friends (safety pin, bead, thimble) come with their levels. I'll add their prompts here then.
+The other friends (bead, thimble) come with their levels. I'll add their prompts here then.

@@ -95,4 +95,26 @@ export const LEVELS = [
       '#####.############',
     ],
   }),
+
+  // Level 4: the body as a bridge. The goal is right by the start, but the pin is far right.
+  // The tower is too high to climb back, and dropping off it needs care to miss the thorn.
+  // Stretch from the first crate across the pit onto the island crate, then hang down into
+  // the pit to push that crate into the thorn trench. On the way home, push the first crate
+  // left onto the thorn: it becomes the step back up the tower. Without either crate it can't
+  // be won.
+  parseLevel({
+    friend: 'safetypin',
+    itemName: 'safety pin',
+    rows: [
+      '....................',
+      '....................',
+      '....................',
+      '...S..G.............',
+      '#####.##............',
+      '#####.##............',
+      '#####.##^..C..C....I',
+      '############..#^^^##',
+      '############..######',
+    ],
+  }),
 ];

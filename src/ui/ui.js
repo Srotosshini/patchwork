@@ -38,6 +38,16 @@ const FRIEND_ICONS = {
       <path d="M44 52 Q50 58 56 52" fill="none" stroke="#2e2433" stroke-width="3" stroke-linecap="round"/>
       <circle cx="38" cy="52" r="3" fill="#f7c9c4"/><circle cx="62" cy="52" r="3" fill="#f7c9c4"/>
     </svg>`,
+  safetypin: `
+    <svg viewBox="0 0 100 100" role="img" aria-label="Safety pin friend">
+      <path d="M42 84 L42 22 Q50 12 58 22 L58 84" fill="none" stroke="#b9c2cc" stroke-width="7" stroke-linecap="round"/>
+      <rect x="34" y="8" width="32" height="18" rx="7" fill="#d9a441"/>
+      <circle cx="50" cy="86" r="10" fill="none" stroke="#b9c2cc" stroke-width="6"/>
+      <rect x="30" y="38" width="40" height="34" rx="14" fill="#cfd6de"/>
+      <circle cx="42" cy="51" r="3.5" fill="#2e2433"/><circle cx="58" cy="51" r="3.5" fill="#2e2433"/>
+      <path d="M44 59 Q50 65 56 59" fill="none" stroke="#2e2433" stroke-width="3" stroke-linecap="round"/>
+      <circle cx="36" cy="60" r="3" fill="#f2c6c0"/><circle cx="64" cy="60" r="3" fill="#f2c6c0"/>
+    </svg>`,
 };
 
 // "actions" has one function for each data-action in index.html, for example actions.play().
