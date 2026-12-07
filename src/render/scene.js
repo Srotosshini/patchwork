@@ -61,20 +61,27 @@ export function createStage(canvas, { ortho = false } = {}) {
 
   let levelWidth = 1;
   let levelHeight = 1;
+  let view = null;                    // { x, y, halfHeight }: the ending's own framing, or null
   const base = new THREE.Vector3();   // where the camera sits with no drift
   const centre = new THREE.Vector3(); // the middle of the level, which it always looks at
   const drift = new THREE.Vector2();
 
+  function resize() {
+    if (window.innerWidth === 0 || window.innerHeight === 0) return; // minimised window
+    renderer.setSize(window.innerWidth, window.innerHeight, false);
+    fitCamera();
+  }
+
   // Place the camera so the whole level fits, whatever shape the window is.
+  // The ending instead says where to look and how much to show.
   function fitCamera() {
     const width = window.innerWidth;
     const height = window.innerHeight;
     if (width === 0 || height === 0) return; // minimised window
     const aspect = width / height;
-    renderer.setSize(width, height, false);
 
     // Half the height we must show. A narrow window is limited by the level's width instead.
-    const halfHeight = Math.max(
+    const halfHeight = view ? view.halfHeight : Math.max(
       levelHeight / 2 + MARGIN,
       (levelWidth / 2 + MARGIN) / aspect,
     );
@@ -90,7 +97,8 @@ export function createStage(canvas, { ortho = false } = {}) {
       distance = TILE_FRONT + halfHeight / Math.tan(THREE.MathUtils.degToRad(FOV / 2));
     }
 
-    centre.set((levelWidth - 1) / 2, (levelHeight - 1) / 2, 0);
+    if (view) centre.set(view.x, view.y, 0);
+    else centre.set((levelWidth - 1) / 2, (levelHeight - 1) / 2, 0);
     base.set(centre.x, centre.y, distance);
     camera.far = distance - WALL_Z + 20;
     camera.updateProjectionMatrix();
@@ -122,8 +130,8 @@ export function createStage(canvas, { ortho = false } = {}) {
     camera.lookAt(centre);
   }
 
-  window.addEventListener('resize', fitCamera);
-  fitCamera();
+  window.addEventListener('resize', resize);
+  resize();
   loadWallPicture(wall, fitCamera);
 
   return {
@@ -131,6 +139,12 @@ export function createStage(canvas, { ortho = false } = {}) {
     setLevelSize(width, height) {
       levelWidth = width;
       levelHeight = height;
+      fitCamera();
+    },
+    // newView: { x, y, halfHeight } to look there (the ending pans with it every frame),
+    // or null to fit the level again.
+    setView(newView) {
+      view = newView;
       fitCamera();
     },
     // focus: the Worm's head position, or null to drift back to the middle.

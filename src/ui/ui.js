@@ -76,6 +76,7 @@ const FRIEND_ICONS = {
 };
 
 // "actions" has one function for each data-action in index.html, for example actions.play().
+// Each one is given the button's data- values, so a level button says which level it is.
 export function createUI(actions) {
   const find = (id) => document.getElementById(id);
   const hud = find('hud');
@@ -85,8 +86,10 @@ export function createUI(actions) {
     const button = event.target.closest('[data-action]');
     if (!button) return;
     button.blur(); // so that Space or Enter doesn't press it again while playing
-    actions[button.dataset.action]();
+    actions[button.dataset.action](button.dataset);
   });
+
+  const icons = (friends) => friends.map((friend) => `<li>${FRIEND_ICONS[friend]}</li>`).join('');
 
   // Only touches the page when the words really change.
   function setText(id, text) {
@@ -95,9 +98,10 @@ export function createUI(actions) {
   }
 
   return {
-    // Shows one screen: 'title', 'playing', 'paused', 'gameover' or 'complete'.
+    // Shows one screen: 'title', 'playing', 'paused', 'gameover', 'complete' or 'ending'.
     showScreen(name) {
-      hud.hidden = name === 'title';
+      hud.hidden = name === 'title' || name === 'ending';
+      find('ending-card').hidden = true; // the ending's card waits until the film is over
       hud.inert = name !== 'playing'; // no clicking what's behind a panel
       for (const screen of screens) screen.hidden = screen.dataset.screen !== name;
       // Ready for Enter, so the whole game can be played from the keyboard.
@@ -106,7 +110,33 @@ export function createUI(actions) {
 
     // Lets Play be pressed, once everything has loaded.
     setReady() {
-      document.querySelector('[data-action="play"]').disabled = false;
+      find('play-button').disabled = false;
+    },
+
+    // The title's buttons depend on what has been played before.
+    //   friends     every level's friend, in level order
+    //   done        the indexes of the levels finished so far
+    //   continueAt  the level Continue goes to, or null when every level is done
+    // A level can be picked once the one before it is done.
+    setTitle({ friends, done, continueAt }) {
+      const hasProgress = done.length > 0;
+      const continueButton = find('continue-button');
+      const playButton = find('play-button');
+      continueButton.hidden = !hasProgress || continueAt === null;
+      playButton.classList.toggle('main-button', continueButton.hidden);
+      playButton.textContent = hasProgress ? 'Play from the start' : 'Play';
+      find('level-select').hidden = !hasProgress;
+      find('level-buttons').innerHTML = friends.map((friend, i) => {
+        const isOpen = i === 0 || done.includes(i - 1);
+        const label = done.includes(i) ? FRIEND_ICONS[friend] : i + 1;
+        return `<li><button data-action="level" data-level="${i}" aria-label="Level ${i + 1}"${isOpen ? '' : ' disabled'}>${label}</button></li>`;
+      }).join('');
+    },
+
+    setMuted(muted) {
+      const button = find('mute-button');
+      button.textContent = muted ? 'Unmute' : 'Mute';
+      button.setAttribute('aria-pressed', String(muted));
     },
 
     setObjective: (text) => setText('objective', text),
@@ -114,14 +144,20 @@ export function createUI(actions) {
     setGameOverText: (text) => setText('gameover-text', text),
 
     setFriends(friends) {
-      find('friends').innerHTML = friends.map((friend) => `<li>${FRIEND_ICONS[friend]}</li>`).join('');
+      find('friends').innerHTML = icons(friends);
     },
 
-    // Prepares the Level Complete panel. The last level has Replay instead of Next.
-    setNewFriend(friend, hasNextLevel) {
+    // Prepares the Level Complete panel. The last level also offers Replay, before the ending.
+    setNewFriend(friend, isLastLevel) {
       find('new-friend').innerHTML = FRIEND_ICONS[friend];
-      find('next-button').hidden = !hasNextLevel;
-      find('replay-button').hidden = hasNextLevel;
+      find('replay-button').hidden = !isLastLevel;
+    },
+
+    // The card at the very end, with every friend on it.
+    showEndingCard(friends) {
+      find('ending-friends').innerHTML = icons(friends);
+      find('ending-card').hidden = false;
+      find('ending-card').querySelector('.main-button').focus();
     },
   };
 }

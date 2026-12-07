@@ -51,7 +51,13 @@
       </h1>
       <div class="card panel">
         <p>A tiny creature making a path through a forgotten craft room.</p>
-        <button class="main-button" data-action="play" disabled>Play</button>
+        <!-- Continue and the level select only show once something has been played. -->
+        <button id="continue-button" class="main-button" data-action="continue" hidden>Continue</button>
+        <button id="play-button" class="main-button" data-action="play" disabled>Play</button>
+        <div id="level-select" hidden>
+          <p class="small">Or pick a level</p>
+          <ol id="level-buttons"></ol>
+        </div>
         <ul class="key-list">
           <li><span><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> or arrows</span> Move</li>
           <li><kbd>Z</kbd> Undo</li>
@@ -67,6 +73,7 @@
         <h2>Paused</h2>
         <button class="main-button" data-action="resume">Resume</button>
         <button data-action="restart">Restart level</button>
+        <button id="mute-button" data-action="mute">Mute</button>
       </div>
     </section>
 
@@ -83,7 +90,17 @@
         <h2>A new friend has awakened!</h2>
         <div id="new-friend"></div>
         <button id="next-button" class="main-button" data-action="next">Next</button>
-        <button id="replay-button" class="main-button" data-action="restart">Replay</button>
+        <button id="replay-button" data-action="restart">Replay</button>
+      </div>
+    </section>
+
+    <!-- The ending plays first; the card shows when it's over. -->
+    <section class="screen" data-screen="ending" hidden>
+      <div id="ending-card" class="card panel" hidden>
+        <h2>The Worm is free!</h2>
+        <p>Six friends, one tall stack, and a whole sunny world outside.</p>
+        <ul id="ending-friends" aria-label="Your friends"></ul>
+        <button class="main-button" data-action="title">Back to the title</button>
       </div>
     </section>
 

@@ -29,13 +29,14 @@ function propPlaces({ width, height }) {
   // and look like something in the Worm's way.
 }
 
-export function createBackdrop(level, assets) {
+// "level" only needs a width and a height. The ending puts the window where it wants it.
+export function createBackdrop(level, assets, { windowCentre: windowAt } = {}) {
   const root = new THREE.Group();
   const { width, height } = level;
   const top = height - 0.5;
 
   // The window the Worm wants to reach, high on the right.
-  const windowCentre = new THREE.Vector3(width - 3, top - 1.6, -6.5);
+  const windowCentre = windowAt ?? new THREE.Vector3(width - 3, top - 1.6, -6.5);
   root.add(createWindow(windowCentre));
 
   // Old wooden beams on the wall.

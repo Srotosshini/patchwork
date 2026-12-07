@@ -278,6 +278,62 @@ h1 span:nth-child(5n + 3) { background: var(--yellow); }
 h1 span:nth-child(5n + 4) { background: var(--blue); }
 h1 span:nth-child(5n + 5) { background: var(--terracotta); }
 
+/* The level select: one small patch per level, with its friend once it's done. */
+#level-select {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+
+#ui #level-buttons {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+}
+
+#ui #level-buttons button {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-width: 0;
+  width: 52px;
+  height: 52px;
+  padding: 4px;
+  font-size: 24px;
+}
+
+#level-buttons svg {
+  display: block;
+  width: 36px;
+}
+
+#ui #level-buttons button:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
+/* ---------- The ending ---------- */
+
+/* No veil over the film. The card brings its own paper. */
+#ui .screen[data-screen="ending"] {
+  background: none;
+}
+
+#ending-friends {
+  display: flex;
+  gap: 8px;
+}
+
+#ending-friends svg {
+  display: block;
+  width: 44px;
+}
+
 /* ---------- The new friend ---------- */
 
 #new-friend svg {

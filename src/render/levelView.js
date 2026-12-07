@@ -24,8 +24,8 @@ const AWAKE = { grow: 300, squash: 480, land: 1000, end: 1350 };
 
 const MOSS = '#7f9a5c';
 
-// "assets" comes from loadAssets() in assets.js.
-export function createLevelView(level, assets) {
+// "assets" comes from loadAssets() in assets.js, and "sound" (with play(name)) from sound.js.
+export function createLevelView(level, assets, sound = { play() {} }) {
   const root = new THREE.Group();
   const objects = []; // every model, for the ?debug boxes
   const particles = createParticles();
@@ -146,6 +146,7 @@ export function createLevelView(level, assets) {
   // "spare" is time left over from the previous move, so that walking stays smooth.
   function play(before, after, events, spare = 0) {
     if (!events.some((event) => event.type === 'moved')) return; // blocked: nothing to show
+    sound.play(events.some((event) => event.type === 'pushed') ? 'push' : 'step');
 
     const fallOf = (who, crate) => events.find(
       (event) => event.type === 'fell' && event.who === who && event.crate === crate,
@@ -222,11 +223,13 @@ export function createLevelView(level, assets) {
     [0, 1, 2].forEach((i) => worm.setStretch(i, 0));
     place(after);
     if (events.some((event) => event.type === 'collected')) {
+      sound.play('pickup');
       pickupAge = 0;
       pickupFrom = item.holder.position.clone();
       particles.sparkle(pickupFrom.x, pickupFrom.y);
     }
     const died = events.find((event) => event.type === 'died');
+    if (died) sound.play('gameover');
     if (died?.cause === 'thorns') worm.die();
     if (events.some((event) => event.type === 'won')) {
       awakeAge = 0;
@@ -240,12 +243,14 @@ export function createLevelView(level, assets) {
     if (track.segment !== undefined) {
       if (animation.wormLanded) return; // the whole Worm lands at once
       animation.wormLanded = true;
+      sound.play('thud');
       worm.land();
       // Dust under each segment that came down on something.
       for (const { x, y } of animation.after.worm) {
         if (isSolidBelow(x, y)) particles.puff(x, y - 0.5);
       }
     } else {
+      sound.play('thud');
       crateLandAge[track.crate] = 0;
       const { x, y } = animation.after.crates[track.crate];
       particles.puff(x, y - 0.5);
@@ -276,6 +281,7 @@ export function createLevelView(level, assets) {
       friend.holder.visible = true;
       friend.holder.position.copy(seat);
       particles.sparkle(seat.x, seat.y + 0.45, 16);
+      sound.play('awaken');
     }
 
     if (awakeAge >= AWAKE.squash) {
