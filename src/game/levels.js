@@ -118,30 +118,30 @@ export const LEVELS = [
     ],
   }),
 
-  // Level 5: the big climb. Three tiers, and each needs a crate stopped in exactly the right
-  // place. The Worm starts in a low tunnel, on the wrong side of the first crate: push it to the
-  // gap, climb over, hang down into the gap and push it back. The shelf crate must stop right at
-  // the shelf's edge; one push more drops it onto the first crate, and only Undo can save you.
-  // The bead waits at the very top, one tile past the Creation Spot. Without any one of the
-  // crates it can't be won.
+  // Level 5: plan your way back. The bead is at the bottom, and the way home needs a crate on
+  // two steps, but only one crate is up top. Push it off the wall shelf: it lands on the crate
+  // below. Then drop down the hole into the hollow behind them and push the bottom crate out:
+  // the top one drops into its place as the step up to the shelf, and the bottom one goes on
+  // down to the floor as the other step. Kick the bottom crate down before dropping the top one
+  // and there's no way back up. The thorn waits where you'd land. The dip at the bottom of the
+  // hole stops a crate being used to climb straight back out of it.
   parseLevel({
     friend: 'bead',
     itemName: 'bead',
     rows: [
-      '..................', // spare air, so the turn at the top isn't under the HUD
       '..................',
-      '..............GI..',
-      '............######',
-      '............######',
-      '..........C.######',
-      '........##########',
-      '........##########',
-      '..C.........######',
-      '..######....######',
-      '..######....######',
-      '...S....C...######',
-      '##########..######',
-      '##########..######',
+      '..................',
+      '..................',
+      'G..S...C..........',
+      '####.###..........',
+      '####..............',
+      '####....C.........',
+      '####..#######.....',
+      '#############.....',
+      '#############.^..I',
+      '##################',
+      '##################',
+      '##################',
     ],
   }),
 ];
