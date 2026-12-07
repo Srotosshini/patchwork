@@ -135,6 +135,14 @@ The same bead, awake. Its bottom and top need to be flat so friends can stack. *
 
 Tripo note: a bead is a simple shape, so it should come out clean. Check that the top really is flat, because the ending stacks the friends.
 
----
+## friend_thimble_object.glb
+The Level 6 item: a lifeless thimble, also the small copy carried above the Worm. **Fits:** 0.9 cube, standing on the floor. **Faces:** the camera.
 
-The last friend (thimble) comes with its level. I'll add its prompts here then.
+> A single small metal sewing thimble standing upright on its open end, warm brass colour, covered in tiny dimples, with a smooth rolled rim at the bottom. It has no face. Cozy hand-painted storybook style, warm soft colours, matte. Seen straight from the front, centred, on a plain light grey background, no shadow, no text.
+
+## friend_thimble_alive.glb
+The same thimble, awake. Its bottom and top need to be flat so friends can stack. **Fits:** 0.9 cube, standing on the floor. **Faces:** the camera.
+
+> A single cute living brass thimble character standing upright, dimpled all over, with two small shiny black eyes, a happy smile and soft pink cheeks on its front, and tiny stubby feet under its rolled rim. It has a flat bottom and a flat top so it could be stacked. Cozy hand-painted storybook style, warm soft colours, matte. Seen straight from the front, centred, on a plain light grey background, no shadow, no text.
+
+Tripo note: pick the result where the dimples are painted on rather than real holes in the model. Check that the top really is flat, because the ending stacks the friends.

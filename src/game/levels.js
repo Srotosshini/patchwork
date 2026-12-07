@@ -144,4 +144,29 @@ export const LEVELS = [
       '##################',
     ],
   }),
+
+  // Level 6: through the pipe. The thimble fell into the gap behind the sewing box, and the
+  // only way back in is the low pipe under it, where the Worm can't turn around. The gap needs
+  // two crates to climb back out. The crate at the box's foot is the step up to the lid, so use
+  // it to climb up and push the lid's crate into the gap, then push it through the pipe: it
+  // was blocking the pipe anyway, and it lands on the first crate. On the way home the last
+  // crate sits by a thorny crack: climb onto it, lean over the crack and push it from behind
+  // to the box. Without any one of the three crates it can't be won.
+  parseLevel({
+    friend: 'thimble',
+    itemName: 'thimble',
+    rows: [
+      '...............',
+      '...............',
+      '..S......GC....',
+      '###.....####...',
+      '###.....####...',
+      '###.C..C.......',
+      '###^########...',
+      '############...',
+      '############..I',
+      '############^^#',
+      '###############',
+    ],
+  }),
 ];

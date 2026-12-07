@@ -1,7 +1,7 @@
 // Everything you see on top of the 3D picture: the title, the cards and the panels.
 // The words and layout are in index.html, and the look is in styles.css.
 
-// A small drawing of each awakened friend. The others come with their levels.
+// A small drawing of each awakened friend, one for each level.
 const FRIEND_ICONS = {
   button: `
     <svg viewBox="0 0 100 100" role="img" aria-label="Button friend">
@@ -59,6 +59,19 @@ const FRIEND_ICONS = {
       <circle cx="40" cy="48" r="5" fill="#2e2433"/><circle cx="60" cy="48" r="5" fill="#2e2433"/>
       <path d="M42 57 Q50 65 58 57" fill="none" stroke="#2e2433" stroke-width="3.5" stroke-linecap="round"/>
       <circle cx="31" cy="58" r="4.5" fill="#f2b8a8"/><circle cx="69" cy="58" r="4.5" fill="#f2b8a8"/>
+    </svg>`,
+  thimble: `
+    <svg viewBox="0 0 100 100" role="img" aria-label="Thimble friend">
+      <path d="M26 82 L32 26 Q50 8 68 26 L74 82 Z" fill="#d4a94f"/>
+      <rect x="20" y="78" width="60" height="12" rx="6" fill="#b88a35"/>
+      <g fill="#b88a35">
+        <circle cx="42" cy="24" r="2.5"/><circle cx="50" cy="20" r="2.5"/><circle cx="58" cy="24" r="2.5"/>
+        <circle cx="38" cy="34" r="2.5"/><circle cx="50" cy="31" r="2.5"/><circle cx="62" cy="34" r="2.5"/>
+        <circle cx="36" cy="70" r="2.5"/><circle cx="50" cy="72" r="2.5"/><circle cx="64" cy="70" r="2.5"/>
+      </g>
+      <circle cx="41" cy="49" r="5" fill="#2e2433"/><circle cx="59" cy="49" r="5" fill="#2e2433"/>
+      <path d="M43 58 Q50 66 57 58" fill="none" stroke="#2e2433" stroke-width="3.5" stroke-linecap="round"/>
+      <circle cx="33" cy="59" r="4.5" fill="#f2b8a8"/><circle cx="67" cy="59" r="4.5" fill="#f2b8a8"/>
     </svg>`,
 };
 
