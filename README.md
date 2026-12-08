@@ -4,6 +4,8 @@ A cozy 2.5D puzzle game about a tiny plush worm finding its way out of a forgott
 Six levels, about 20 minutes. Bring each lost craft object to the Creation Spot to wake it up as a
 friend, and at the end the friends stack up so the Worm can climb out of the window.
 
+Made by Maliha Nahiyan Srotosshini for CGDD F26.
+
 It is plain HTML, CSS and JavaScript. There is nothing to install or build, and it works offline.
 
 ## Run it on your computer
