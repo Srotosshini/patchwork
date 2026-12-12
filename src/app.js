@@ -7,6 +7,7 @@
 //   'gameover'  a little while after the Worm dies
 //   'complete'  a little while after the level is won
 //   'ending'    the film after the last level, then its card
+//   'credits'   opened from the title
 
 import { LEVELS } from './game/levels.js';
 import { createGame } from './game/state.js';
@@ -68,6 +69,8 @@ const ui = createUI({
     ui.setMuted(sound.muted);
   },
   title: backToTitle,
+  credits: () => setScreen('credits'),
+  closeCredits: showTitle,
 });
 
 const input = createInput(window, {

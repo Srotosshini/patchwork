@@ -317,6 +317,36 @@ h1 span:nth-child(5n + 5) { background: var(--terracotta); }
   cursor: default;
 }
 
+/* ---------- Credits ---------- */
+
+/* A quiet button that looks like a link, under the creator line on the title. */
+#ui .panel .link-button {
+  min-width: 0;
+  margin-top: -10px;
+  padding: 0 4px;
+  border: none;
+  font-size: 18px;
+  text-decoration: underline dashed var(--stitch);
+  text-underline-offset: 4px;
+}
+
+#ui .credits {
+  display: grid;
+  gap: 2px;
+  margin: 0;
+  font-size: 18px;
+}
+
+#ui .credits dt {
+  margin-top: 8px;
+  font-size: 15px;
+  opacity: 0.7;
+}
+
+#ui .credits dd {
+  margin: 0;
+}
+
 /* ---------- The ending ---------- */
 
 /* No veil over the film. The card brings its own paper. */

@@ -98,9 +98,9 @@ export function createUI(actions) {
   }
 
   return {
-    // Shows one screen: 'title', 'playing', 'paused', 'gameover', 'complete' or 'ending'.
+    // Shows one screen: 'title', 'playing', 'paused', 'gameover', 'complete', 'ending' or 'credits'.
     showScreen(name) {
-      hud.hidden = name === 'title' || name === 'ending';
+      hud.hidden = name === 'title' || name === 'ending' || name === 'credits';
       find('ending-card').hidden = true; // the ending's card waits until the film is over
       hud.inert = name !== 'playing'; // no clicking what's behind a panel
       for (const screen of screens) screen.hidden = screen.dataset.screen !== name;
