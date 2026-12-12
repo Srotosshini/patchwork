@@ -143,6 +143,8 @@ export function createSound({ muted = false, music = true } = {}) {
         note({ freq, type: 'triangle', delay: i * 0.11, length: 0.4, volume: 0.1 });
       });
     },
+    // A soft little "whoop" going down, like taking something back.
+    undo: () => note({ freq: 700, to: 420, type: 'triangle', length: 0.12, volume: 0.05 }),
     gameover() {
       note({ freq: 392, to: 370, type: 'triangle', length: 0.3, volume: 0.1 });
       note({ freq: 294, to: 262, type: 'triangle', delay: 0.24, length: 0.5, volume: 0.1 });
@@ -150,7 +152,7 @@ export function createSound({ muted = false, music = true } = {}) {
   };
 
   return {
-    // name: 'step', 'push', 'thud', 'pickup', 'awaken' or 'gameover'
+    // name: 'step', 'push', 'thud', 'pickup', 'awaken', 'undo' or 'gameover'
     play(name) {
       if (!context || isMuted || context.state !== 'running' || !SOUNDS[name]) return;
       try {

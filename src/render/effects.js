@@ -42,13 +42,19 @@ export function createGlow(color, size, opacity = 1) {
 }
 
 // Dust puffs and sparkles. Each particle is a little sprite that flies, grows and fades.
+// The bunting's colours, for confetti.
+const CONFETTI = ['#e8a0a0', '#f2d27c', '#9cc59a', '#8fb5d9', '#c9a3d6', '#f0b98a'];
+
 export function createParticles() {
   const root = new THREE.Group();
   const particles = [];
 
-  function add({ x, y, z = 0.3, vx, vy, life, size0, size1, opacity, color, additive, drag = 0 }) {
+  // gravity pulls it down (tiles per second per second); spin turns it (turns per second).
+  // A "scrap" is a flat piece of cloth instead of a soft blob.
+  function add({ x, y, z = 0.3, vx, vy, life, size0, size1, opacity, color, additive, drag = 0,
+    gravity = 0, spin = 0, scrap = false, steady = false }) {
     const sprite = new THREE.Sprite(new THREE.SpriteMaterial({
-      map: getSoftTexture(),
+      map: scrap ? null : getSoftTexture(),
       color,
       transparent: true,
       depthWrite: false,
@@ -59,7 +65,8 @@ export function createParticles() {
     sprite.position.set(x, y, z);
     sprite.userData.isEffect = true;
     root.add(sprite);
-    particles.push({ sprite, vx, vy, life, age: 0, size0, size1, opacity, drag });
+    sprite.material.rotation = Math.random() * Math.PI;
+    particles.push({ sprite, vx, vy, life, age: 0, size0, size1, opacity, drag, gravity, spin, scrap, steady });
   }
 
   return {
@@ -92,6 +99,80 @@ export function createParticles() {
       }
     },
 
+    // Scraps of cloth thrown up and fluttering down, for a friend waking up.
+    confetti(x, y, count = 40) {
+      for (let i = 0; i < count; i++) {
+        const angle = Math.PI / 2 + (Math.random() - 0.5) * 2.2; // mostly upwards
+        const speed = 4 + Math.random() * 4;
+        add({
+          x, y, z: 0.8 + Math.random() * 0.4,
+          vx: Math.cos(angle) * speed, vy: Math.sin(angle) * speed,
+          life: 1600 + Math.random() * 900, size0: 0.16 + Math.random() * 0.08, size1: 0.12,
+          opacity: 1, color: CONFETTI[i % CONFETTI.length], drag: 2.2, gravity: 9,
+          spin: (Math.random() - 0.5) * 6, scrap: true,
+        });
+      }
+    },
+
+    // One tiny glint left behind, for the trail of a carried item.
+    glint(x, y) {
+      add({
+        x: x + (Math.random() - 0.5) * 0.25, y: y + (Math.random() - 0.5) * 0.2, z: 0.3,
+        vx: 0, vy: -0.2, life: 750, size0: 0.26, size1: 0.06,
+        opacity: 0.95, color: '#f7c14f', steady: true,
+      });
+    },
+
+    // A spark drifting up from the Creation Spot, calling the Worm over.
+    rise(x, y) {
+      add({
+        x: x + (Math.random() - 0.5) * 0.7, y, z: 0.45,
+        vx: (Math.random() - 0.5) * 0.2, vy: 0.9 + Math.random() * 0.5,
+        life: 1300 + Math.random() * 500, size0: 0.24, size1: 0.08,
+        opacity: 0.95, color: '#f5b941', steady: true,
+      });
+    },
+
+    // Dust scraped up behind a pushed crate. "side" is -1 or 1: which way the dust goes.
+    scrape(x, y, side) {
+      for (let i = 0; i < 3; i++) {
+        add({
+          x: x + side * 0.4, y: y + 0.05,
+          vx: side * (0.4 + Math.random() * 0.6), vy: 0.15 + Math.random() * 0.3,
+          life: 380 + Math.random() * 120, size0: 0.12, size1: 0.32,
+          opacity: 0.45, color: '#efe2c6', drag: 4,
+        });
+      }
+    },
+
+    // Bits of leaf and thread flying off, when the Worm gets tangled in thorns.
+    tangle(x, y) {
+      for (let i = 0; i < 14; i++) {
+        const angle = Math.random() * Math.PI * 2;
+        const speed = 2 + Math.random() * 2.5;
+        add({
+          x, y, z: 0.7,
+          vx: Math.cos(angle) * speed, vy: Math.sin(angle) * speed + 1.5,
+          life: 700 + Math.random() * 400, size0: 0.12, size1: 0.06,
+          opacity: 1, color: i % 3 === 0 ? '#d98a8a' : '#7f9a5c', drag: 2, gravity: 8,
+          spin: (Math.random() - 0.5) * 8, scrap: true,
+        });
+      }
+    },
+
+    // A cool shimmer that gathers in, for undo.
+    rewind(x, y) {
+      for (let i = 0; i < 10; i++) {
+        const angle = (i / 10) * Math.PI * 2;
+        add({
+          x: x + Math.cos(angle) * 0.9, y: y + Math.sin(angle) * 0.9, z: 0.6,
+          vx: -Math.cos(angle) * 2.2, vy: -Math.sin(angle) * 2.2,
+          life: 380, size0: 0.08, size1: 0.2,
+          opacity: 0.8, color: '#cfe3ff', additive: true, drag: 1,
+        });
+      }
+    },
+
     update(ms) {
       const seconds = ms / 1000;
       for (let i = particles.length - 1; i >= 0; i--) {
@@ -106,11 +187,18 @@ export function createParticles() {
         }
         const slow = Math.exp(-p.drag * seconds);
         p.vx *= slow;
-        p.vy *= slow;
+        p.vy = p.vy * slow - p.gravity * seconds;
+        if (p.spin) p.sprite.material.rotation += p.spin * Math.PI * 2 * seconds;
         p.sprite.position.x += p.vx * seconds;
         p.sprite.position.y += p.vy * seconds;
-        p.sprite.scale.setScalar(THREE.MathUtils.lerp(p.size0, p.size1, t));
-        p.sprite.material.opacity = p.opacity * (1 - t) * (1 - t);
+        const size = THREE.MathUtils.lerp(p.size0, p.size1, t);
+        // A scrap flutters: it looks thinner as it turns over.
+        if (p.scrap) p.sprite.scale.set(size, size * (0.35 + 0.65 * Math.abs(Math.sin(p.age / 90))), 1);
+        else p.sprite.scale.setScalar(size);
+        // Scraps stay solid until near the end, steady things until halfway; the rest fade all the way.
+        if (p.scrap) p.sprite.material.opacity = p.opacity * Math.min(1, (1 - t) * 4);
+        else if (p.steady) p.sprite.material.opacity = p.opacity * Math.min(1, (1 - t) * 2);
+        else p.sprite.material.opacity = p.opacity * (1 - t) * (1 - t);
       }
     },
 

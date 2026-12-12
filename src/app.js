@@ -144,7 +144,7 @@ function loadLevel(index) {
   levelIndex = index;
   const level = LEVELS[index];
   game = createGame(level);
-  view = createLevelView(level, assets, sound);
+  view = createLevelView(level, assets, sound, stage);
   backdrop = createBackdrop(level, assets);
   if (options.has('debug')) {
     debug = createDebugOverlay(level, view.objects);
@@ -159,10 +159,12 @@ function loadLevel(index) {
 function startLevel(index) {
   loadLevel(index);
   setScreen('playing');
+  ui.showLevelBanner(index + 1, LEVELS[index].itemName);
 }
 
 // Back to the very start of the level: Worm, crates, item, undo history and panels.
 function restartLevel() {
+  ui.fadeIn(); // a quick soft blink hides everything jumping back
   game.restart();
   showNow();
   setScreen('playing');
@@ -172,6 +174,8 @@ function undo() {
   if (game.state.status === 'won' || !game.undo()) return;
   input.clear();
   showNow();
+  view.rewind();
+  sound.play('undo');
 }
 
 // Shows the current state at once, without animation.

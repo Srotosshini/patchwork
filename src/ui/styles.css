@@ -45,6 +45,23 @@ html, body {
   background: radial-gradient(ellipse at center, transparent 55%, rgb(60 40 25 / 28%) 100%);
 }
 
+#curtain {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background: #f3e6cc;
+  opacity: 0;
+}
+
+#curtain.blink {
+  animation: blink 0.55s ease-out;
+}
+
+@keyframes blink {
+  from { opacity: 1; }
+  to { opacity: 0; }
+}
+
 /* Everything in here sits on top of the canvas. */
 #ui {
   position: fixed;
@@ -153,6 +170,65 @@ button {
 #friends svg {
   display: block;
   width: 42px;
+}
+
+#friends .pop {
+  animation: pop 0.6s cubic-bezier(0.3, 1.8, 0.5, 1);
+}
+
+@keyframes pop {
+  from { transform: scale(0) rotate(-30deg); }
+  to { transform: scale(1); }
+}
+
+/* ---------- The level banner ---------- */
+
+#level-banner {
+  position: fixed;
+  top: 30%;
+  left: 0;
+  right: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  pointer-events: none;
+  opacity: 0;
+}
+
+#level-banner.show {
+  animation: banner 2.4s ease-in-out;
+}
+
+#ui #level-banner-number {
+  padding: 0 12px;
+  border-radius: 10px;
+  background: var(--paper);
+  font-size: 20px;
+}
+
+#ui #level-banner-name {
+  padding: 6px 26px;
+  font-size: 40px;
+}
+
+@keyframes banner {
+  0% { opacity: 0; transform: translateY(-16px) scale(0.92); }
+  15% { opacity: 1; transform: translateY(0) scale(1.03); }
+  22% { transform: scale(1); }
+  75% { opacity: 1; transform: translateY(0); }
+  100% { opacity: 0; transform: translateY(-8px); }
+}
+
+/* Less motion for players who ask their computer for it: things just appear. */
+@media (prefers-reduced-motion: reduce) {
+  #level-banner.show { animation-name: banner-calm; }
+  #friends .pop, #curtain.blink { animation: none; }
+}
+
+@keyframes banner-calm {
+  0%, 100% { opacity: 0; }
+  10%, 80% { opacity: 1; }
 }
 
 #pause-button {

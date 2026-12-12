@@ -25,7 +25,8 @@ const AWAKE = { grow: 300, squash: 480, land: 1000, end: 1350 };
 const MOSS = '#7f9a5c';
 
 // "assets" comes from loadAssets() in assets.js, and "sound" (with play(name)) from sound.js.
-export function createLevelView(level, assets, sound = { play() {} }) {
+// "camera" shakes and zooms for big moments (the stage from scene.js does that).
+export function createLevelView(level, assets, sound = { play() {} }, camera = { shake() {}, punch() {} }) {
   const root = new THREE.Group();
   const objects = []; // every model, for the ?debug boxes
   const particles = createParticles();
@@ -106,6 +107,7 @@ export function createLevelView(level, assets, sound = { play() {} }) {
   let pickupFrom = null;
   let awakeAge = null;    // ms since the awakening started, or null
   let awakeFrom = null;
+  let sparkleMs = 0;      // counts towards the next glint or spark
 
   // Puts everything exactly where the state says, at once, and stops every effect.
   // Used when a level starts, and for undo and restart.
@@ -146,7 +148,8 @@ export function createLevelView(level, assets, sound = { play() {} }) {
   // "spare" is time left over from the previous move, so that walking stays smooth.
   function play(before, after, events, spare = 0) {
     if (!events.some((event) => event.type === 'moved')) return; // blocked: nothing to show
-    sound.play(events.some((event) => event.type === 'pushed') ? 'push' : 'step');
+    const pushed = events.some((event) => event.type === 'pushed');
+    sound.play(pushed ? 'push' : 'step');
 
     const fallOf = (who, crate) => events.find(
       (event) => event.type === 'fell' && event.who === who && event.crate === crate,
@@ -172,6 +175,10 @@ export function createLevelView(level, assets, sound = { play() {} }) {
     crates.forEach((crate, i) => {
       if (before.crates[i].lost) return;
       const pushed = before.crates[i].x !== after.crates[i].x;
+      if (pushed) {
+        const side = Math.sign(before.crates[i].x - after.crates[i].x); // dust flies out behind
+        particles.scrape(before.crates[i].x, before.crates[i].y - 0.5, side);
+      }
       addTrack(crate, before.crates[i], after.crates[i], fallOf('crate', i), after.crates[i].lost, { crate: i, pushed });
     });
 
@@ -227,10 +234,16 @@ export function createLevelView(level, assets, sound = { play() {} }) {
       pickupAge = 0;
       pickupFrom = item.holder.position.clone();
       particles.sparkle(pickupFrom.x, pickupFrom.y);
+      camera.punch(0.03, 250);
     }
     const died = events.find((event) => event.type === 'died');
     if (died) sound.play('gameover');
-    if (died?.cause === 'thorns') worm.die();
+    if (died?.cause === 'thorns') {
+      worm.die();
+      const head = after.worm[0];
+      particles.tangle(head.x, head.y);
+      camera.shake(0.12);
+    }
     if (events.some((event) => event.type === 'won')) {
       awakeAge = 0;
       awakeFrom = { position: item.holder.position.clone(), scale: item.holder.scale.x };
@@ -245,12 +258,15 @@ export function createLevelView(level, assets, sound = { play() {} }) {
       animation.wormLanded = true;
       sound.play('thud');
       worm.land();
+      // Bigger falls bump the camera; a one-tile drop doesn't.
+      if (track.fall >= 2) camera.shake(Math.min(0.03 * track.fall, 0.15));
       // Dust under each segment that came down on something.
       for (const { x, y } of animation.after.worm) {
         if (isSolidBelow(x, y)) particles.puff(x, y - 0.5);
       }
     } else {
       sound.play('thud');
+      if (track.fall >= 2) camera.shake(Math.min(0.025 * track.fall, 0.12));
       crateLandAge[track.crate] = 0;
       const { x, y } = animation.after.crates[track.crate];
       particles.puff(x, y - 0.5);
@@ -281,6 +297,8 @@ export function createLevelView(level, assets, sound = { play() {} }) {
       friend.holder.visible = true;
       friend.holder.position.copy(seat);
       particles.sparkle(seat.x, seat.y + 0.45, 16);
+      particles.confetti(seat.x, seat.y + 0.45);
+      camera.punch(0.07, 900);
       sound.play('awaken');
     }
 
@@ -316,12 +334,24 @@ export function createLevelView(level, assets, sound = { play() {} }) {
       crate.squash.scale.set(landing.wide, 1 - (1 - landing.tall) * 0.5, landing.wide);
     });
 
-    // The Creation Spot glows brighter while the friend wakes up.
+    // The Creation Spot glows brighter while the friend wakes up. While the item is being
+    // carried it glows a little more and sends up sparks, so you can see where to go.
     const flash = awakeAge === null ? 0 : Math.sin(Math.PI * Math.min(awakeAge / AWAKE.end, 1));
-    const pulse = 0.5 + 0.5 * Math.sin(now / 700);
-    spotGlow.material.opacity = 0.35 + 0.2 * pulse + 0.5 * flash;
-    spotGlow.scale.setScalar(2.3 + 0.2 * pulse + 1.2 * flash);
-    spotLight.intensity = 1.2 + 0.5 * pulse + 1.5 * flash;
+    const calling = state?.hasItem && state.status === 'playing' ? 1 : 0;
+    const pulse = 0.5 + 0.5 * Math.sin(now / (calling ? 400 : 700));
+    spotGlow.material.opacity = 0.35 + 0.2 * pulse + 0.15 * calling + 0.5 * flash;
+    spotGlow.scale.setScalar(2.3 + 0.2 * pulse + 0.4 * calling + 1.2 * flash);
+    spotLight.intensity = 1.2 + 0.5 * pulse + 0.6 * calling + 1.5 * flash;
+
+    // Glints trailing the carried item, and sparks rising from the Creation Spot.
+    sparkleMs += ms;
+    if (sparkleMs >= 90) {
+      sparkleMs = 0;
+      if (calling && item.holder.visible && worm.opacity > 0.5) {
+        particles.glint(item.holder.position.x, item.holder.position.y);
+        if (Math.random() < 0.5) particles.rise(level.goal.x, level.goal.y - 0.3);
+      }
+    }
     itemGlow.material.opacity = (0.3 + 0.2 * Math.sin(now / 550)) * (state?.hasItem ? worm.opacity : 1);
 
     if (awakeAge === null && item.holder.visible && state) placeItem(ms, now);
@@ -357,6 +387,11 @@ export function createLevelView(level, assets, sound = { play() {} }) {
     objects,
     show,
     play,
+    // A shimmer around the Worm's head, after an undo.
+    rewind() {
+      const head = worm.holders[0].position;
+      particles.rewind(head.x, head.y);
+    },
     update,
     tick,
     get focus() {

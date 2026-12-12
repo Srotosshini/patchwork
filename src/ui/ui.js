@@ -93,6 +93,13 @@ export function createUI(actions) {
     actions[button.dataset.action](button.dataset);
   });
 
+  // Starts a CSS animation again from the beginning, even if it's still running.
+  function replay(element, className) {
+    element.classList.remove(className);
+    void element.offsetWidth; // makes the browser notice the class was gone
+    element.classList.add(className);
+  }
+
   const icons = (friends) => friends.map((friend) => `<li>${FRIEND_ICONS[friend]}</li>`).join('');
 
   // Only touches the page when the words really change.
@@ -155,8 +162,26 @@ export function createUI(actions) {
     setHint: (text) => setText('hint', text),
     setGameOverText: (text) => setText('gameover-text', text),
 
+    // A friend that wasn't in the bar before pops in.
     setFriends(friends) {
-      find('friends').innerHTML = icons(friends);
+      const list = find('friends');
+      const before = list.children.length;
+      list.innerHTML = icons(friends);
+      if (before > 0 || friends.length === 1) {
+        [...list.children].slice(before).forEach((icon) => icon.classList.add('pop'));
+      }
+    },
+
+    // Shows the level's number and name for a moment, with the warm blink.
+    showLevelBanner(number, itemName) {
+      find('level-banner-number').textContent = `Level ${number}`;
+      find('level-banner-name').textContent = `The ${itemName.replace(/\b\w/g, (c) => c.toUpperCase())}`;
+      replay(find('level-banner'), 'show');
+      this.fadeIn();
+    },
+
+    fadeIn() {
+      replay(find('curtain'), 'blink');
     },
 
     // Prepares the Level Complete panel. The last level also offers Replay, before the ending.

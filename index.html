@@ -23,9 +23,17 @@
   <canvas id="game"></canvas>
   <!-- Slightly darker corners, drawn over the 3D scene but under the cards. -->
   <div id="vignette"></div>
+  <!-- A warm blink between levels and on restart. -->
+  <div id="curtain"></div>
 
   <!-- Buttons say what they do with data-action. src/main.js has the matching actions. -->
   <div id="ui">
+
+    <!-- "Level 3 / The Ribbon", for a moment when a level starts -->
+    <div id="level-banner" aria-live="polite">
+      <p id="level-banner-number"></p>
+      <p id="level-banner-name" class="card"></p>
+    </div>
 
     <!-- Shown around the level while playing -->
     <div id="hud" hidden>

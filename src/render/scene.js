@@ -66,6 +66,14 @@ export function createStage(canvas, { ortho = false } = {}) {
   const centre = new THREE.Vector3(); // the middle of the level, which it always looks at
   const drift = new THREE.Vector2();
 
+  // Shakes and zooms, for big moments. Players who ask their computer for less motion get none.
+  const calm = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false;
+  let shakeAmount = 0; // tiles; it dies away quickly
+  let zoom = 0;        // 0 is normal; 0.05 is 5% closer
+  let zoomTarget = 0;
+  let zoomHoldMs = 0;
+  const shakeOffset = new THREE.Vector2();
+
   function resize() {
     if (window.innerWidth === 0 || window.innerHeight === 0) return; // minimised window
     renderer.setSize(window.innerWidth, window.innerHeight, false);
@@ -126,8 +134,9 @@ export function createStage(canvas, { ortho = false } = {}) {
   }
 
   function placeCamera() {
-    camera.position.set(base.x + drift.x, base.y + drift.y, base.z);
-    camera.lookAt(centre);
+    const z = centre.z + (base.z - centre.z) * (1 - zoom);
+    camera.position.set(base.x + drift.x + shakeOffset.x, base.y + drift.y + shakeOffset.y, z);
+    camera.lookAt(centre.x + shakeOffset.x, centre.y + shakeOffset.y, centre.z);
   }
 
   window.addEventListener('resize', resize);
@@ -147,9 +156,31 @@ export function createStage(canvas, { ortho = false } = {}) {
       view = newView;
       fitCamera();
     },
+    // A little shake. "amount" is in tiles; 0.1 is a big bump.
+    shake(amount) {
+      if (!calm) shakeAmount = Math.max(shakeAmount, amount);
+    },
+    // Moves in a little closer for a moment, then back. "amount" 0.05 is 5% closer.
+    punch(amount, holdMs = 400) {
+      if (calm || ortho) return;
+      zoomTarget = amount;
+      zoomHoldMs = holdMs;
+    },
     // focus: the Worm's head position, or null to drift back to the middle.
     update(ms, now, focus) {
-      if (ortho) return; // a flat view stays perfectly still
+      shakeAmount *= Math.exp(-ms / 90);
+      if (shakeAmount < 0.002) shakeAmount = 0;
+      shakeOffset.set(
+        shakeAmount * Math.sin(now * 0.09),
+        shakeAmount * Math.sin(now * 0.11 + 1.3),
+      );
+      zoomHoldMs -= ms;
+      if (zoomHoldMs <= 0) zoomTarget = 0;
+      zoom += (zoomTarget - zoom) * (1 - Math.exp(-ms / (zoomTarget > zoom ? 120 : 450)));
+      if (ortho) {
+        placeCamera(); // no drift, but a shake still shows
+        return;
+      }
       const targetX = focus ? DRIFT_X * THREE.MathUtils.clamp((focus.x - centre.x) / (levelWidth / 2), -1, 1) : 0;
       const targetY = focus ? DRIFT_Y * THREE.MathUtils.clamp((focus.y - centre.y) / (levelHeight / 2), -1, 1) : 0;
       const follow = 1 - Math.exp(-DRIFT_SPEED * ms / 1000);
