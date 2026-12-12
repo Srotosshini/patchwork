@@ -35,12 +35,25 @@ Extras you can add to the address:
 - `W` `A` `S` `D` or the arrow keys: move
 - `Z`: undo
 - `R`: restart
-- `Esc`: pause (with Mute)
+- `Esc`: pause (with Music on/off and Mute; Music is also on the title)
+
+## Music and sound
+
+Everything you hear is made by the code with the browser's Web Audio, so there are no sound files.
+The music (`src/music.js`) is a slow music-box tune over soft chords; the melody is made up fresh
+every loop, so it never repeats exactly. Sound starts on the first click or key press (browsers
+don't allow it sooner) and goes quiet while the tab is hidden.
+
+## When something goes wrong
+
+The game shows a friendly card with a Reload button instead of freezing when the browser has no
+3D graphics (WebGL), when the graphics card drops the picture, when the browser is too old, or
+when an error happens. Switching to another tab pauses the level. Finished levels stay saved.
 
 ## Saved progress
 
-The browser remembers which levels you have finished, which friends are awake and whether the
-sound is muted. Once a level is done, the title shows **Continue** and a row of level buttons.
+The browser remembers which levels you have finished, which friends are awake, whether the
+sound is muted and whether the music is on. Once a level is done, the title shows **Continue** and a row of level buttons.
 Progress is kept per browser and per address, so the online game and the local one keep separate
 progress.
 
@@ -148,6 +161,8 @@ in `src/game/state.js`. None of them use any graphics.
 - `src/render/`: everything 3D: the stage, models, the level, the Worm, the backdrop and the ending
 - `src/ui/`: the cards and panels, and their look
 - `src/sound.js`: the soft sounds, made by the browser (there are no sound files)
+- `src/music.js`: the background music, also made by the browser
+- `src/problem.js`: the "Oh no!" card shown when the game can't carry on
 - `src/progress.js`: saving progress in the browser
 - `reference/`: the art direction picture, the model prompts and the recording guide
 

@@ -1,25 +1,90 @@
-// Soft little sounds, made on the spot with the browser's Web Audio, so there are no sound files.
+// Soft little sounds and the background music, made on the spot with the browser's Web Audio,
+// so there are no sound files.
 //
 // Browsers only allow sound after the player has done something, so nothing starts until the
-// first click (pressing Play counts, also with Enter).
+// first click, tap or key press.
+//
+// Sound is never allowed to break the game: if the browser has no Web Audio, blocks it, or
+// something goes wrong while playing, the game simply carries on quietly.
 
-const VOLUME = 0.5;
+import { createMusic } from './music.js';
 
-export function createSound({ muted = false } = {}) {
+const VOLUME = 0.5;        // everything
+const MUSIC_VOLUME = 0.8;  // the music, under that
+const FADE = 0.6;          // seconds, when the music is switched on or off
+
+export function createSound({ muted = false, music = true } = {}) {
   let context = null;
-  let master = null;
+  let master = null;    // everything goes through here; Mute sets it to 0
+  let musicBus = null;  // the music goes through here; the Music switch fades it
+  let musicPlayer = null;
   let noiseBuffer = null;
   let isMuted = muted;
+  let musicOn = music;
 
-  window.addEventListener('click', function start() {
+  const FIRST_ACTIONS = ['pointerdown', 'keydown', 'touchend'];
+
+  // Makes the audio parts the first time the player does something.
+  function wakeUp() {
+    if (context) {
+      resume();
+      return;
+    }
     const AudioContext = window.AudioContext || window.webkitAudioContext;
-    if (!AudioContext) return; // a browser without sound: stay quiet
-    context = new AudioContext();
-    master = context.createGain();
-    master.gain.value = isMuted ? 0 : VOLUME;
-    master.connect(context.destination);
-    window.removeEventListener('click', start);
+    if (!AudioContext) return stopListening(); // a browser without sound: stay quiet
+    try {
+      context = new AudioContext();
+      master = context.createGain();
+      master.gain.value = isMuted ? 0 : VOLUME;
+      master.connect(context.destination);
+      musicBus = context.createGain();
+      musicBus.gain.value = 0;
+      musicBus.connect(master);
+      musicPlayer = createMusic(context, musicBus);
+      updateMusic();
+    } catch (error) {
+      console.warn('Patchwork: sound is not available.', error);
+      context = null;
+      stopListening();
+    }
+  }
+
+  function stopListening() {
+    for (const name of FIRST_ACTIONS) window.removeEventListener(name, wakeUp, true);
+  }
+
+  // The listeners stay on: some browsers (phones especially) pause the sound when another app
+  // takes over, and it may only come back after the next tap.
+  for (const name of FIRST_ACTIONS) window.addEventListener(name, wakeUp, true);
+
+  function resume() {
+    if (context && context.state !== 'running' && !document.hidden) {
+      context.resume().catch(() => {}); // it will try again on the next tap
+    }
+  }
+
+  // Quiet while the tab is hidden, back when it's shown again.
+  document.addEventListener('visibilitychange', () => {
+    if (!context) return;
+    if (document.hidden) context.suspend().catch(() => {});
+    else resume();
   });
+
+  // Starts or stops the music, fading so it never clicks.
+  function updateMusic() {
+    if (!musicPlayer) return;
+    const now = context.currentTime;
+    const gain = musicBus.gain;
+    gain.cancelScheduledValues(now);
+    gain.setValueAtTime(gain.value, now);
+    if (musicOn) {
+      musicPlayer.start();
+      gain.linearRampToValueAtTime(MUSIC_VOLUME, now + FADE * 2);
+    } else {
+      gain.linearRampToValueAtTime(0, now + FADE);
+      setTimeout(() => { if (!musicOn) musicPlayer.stop(); }, FADE * 1000 + 100);
+    }
+  }
 
   // A volume that rises quickly and fades away, so nothing clicks.
   function envelope(time, length, volume) {
@@ -87,16 +152,26 @@ export function createSound({ muted = false } = {}) {
   return {
     // name: 'step', 'push', 'thud', 'pickup', 'awaken' or 'gameover'
     play(name) {
-      if (!context || isMuted) return;
-      if (context.state === 'suspended') context.resume();
-      SOUNDS[name]();
+      if (!context || isMuted || context.state !== 'running' || !SOUNDS[name]) return;
+      try {
+        SOUNDS[name]();
+      } catch (error) {
+        console.warn(`Patchwork: the "${name}" sound didn't play.`, error);
+      }
     },
     get muted() {
       return isMuted;
     },
     setMuted(value) {
       isMuted = value;
-      if (master) master.gain.value = value ? 0 : VOLUME;
+      if (master) master.gain.setTargetAtTime(value ? 0 : VOLUME, context.currentTime, 0.05);
+    },
+    get music() {
+      return musicOn;
+    },
+    setMusic(value) {
+      musicOn = value;
+      updateMusic();
     },
   };
 }

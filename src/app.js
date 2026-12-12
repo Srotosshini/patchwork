@@ -47,18 +47,50 @@ let debug = null; // the ?debug overlay
 let endedFor = 0; // how long ago the level was won or lost, in ms
 
 const progress = loadProgress(); // levels done, friends awake, sound on or off
-const sound = createSound({ muted: progress.muted });
-const stage = createStage(document.getElementById('game'), { ortho: options.has('ortho') });
+// Saved progress might come from an older version of the game, or be edited by hand:
+// keep only levels and friends that exist.
+progress.levelsDone = [...new Set(progress.levelsDone)].filter((i) => i >= 0 && i < LEVELS.length);
+progress.friends = [...new Set(progress.friends)].filter((friend) => FRIEND_ORDER.includes(friend));
+const sound = createSound({ muted: progress.muted, music: progress.music });
+const canvas = document.getElementById('game');
+let stage;
+try {
+  stage = createStage(canvas, { ortho: options.has('ortho') });
+} catch (error) {
+  window.showProblem?.('Patchwork needs 3D graphics (WebGL), and this browser or computer has them '
+    + 'switched off. Try another browser, or turn on "hardware acceleration" in its settings.');
+  throw error;
+}
+
+// The graphics card can drop the game's pictures (a driver update, too many tabs, waking from
+// sleep). Pause the level so nothing happens unseen, and offer a reload: progress is saved.
+canvas.addEventListener('webglcontextlost', (event) => {
+  event.preventDefault();
+  if (screen === 'playing') setScreen('paused');
+  window.showProblem?.('The graphics stopped working for a moment. Reload the page to carry on: '
+    + 'your finished levels are saved.');
+});
 const hints = createHints();
 
 const ui = createUI({
   play: () => startLevel(0),
-  continue: () => startLevel(firstLevelNotDone()),
-  level: ({ level }) => startLevel(Number(level)),
-  pause: () => setScreen('paused'),
-  resume: () => setScreen('playing'),
+  continue() {
+    const index = firstLevelNotDone();
+    if (index !== null) startLevel(index);
+  },
+  level({ level }) {
+    const index = Number(level);
+    if (isLevelOpen(index)) startLevel(index);
+  },
+  pause() {
+    if (screen === 'playing') setScreen('paused');
+  },
+  resume() {
+    if (screen === 'paused') setScreen('playing');
+  },
   restart: restartLevel,
   next() {
+    if (screen !== 'complete') return;
     if (levelIndex + 1 < LEVELS.length) startLevel(levelIndex + 1);
     else startEnding();
   },
@@ -67,6 +99,12 @@ const ui = createUI({
     progress.muted = sound.muted;
     saveProgress(progress);
     ui.setMuted(sound.muted);
+  },
+  music() {
+    sound.setMusic(!sound.music);
+    progress.music = sound.music;
+    saveProgress(progress);
+    ui.setMusic(sound.music);
   },
   title: backToTitle,
   credits: () => setScreen('credits'),
@@ -86,6 +124,11 @@ const input = createInput(window, {
 
 window.addEventListener('keydown', (event) => {
   if (screen === 'playing' && !event.repeat) hints.keyPressed();
+});
+
+// Switching to another tab or app pauses the level, so the Worm is never left mid-puzzle unseen.
+document.addEventListener('visibilitychange', () => {
+  if (document.hidden && screen === 'playing') setScreen('paused');
 });
 
 function setScreen(name) {
@@ -191,6 +234,12 @@ function showFriends() {
   ui.setFriends(FRIEND_ORDER.filter((friend) => progress.friends.includes(friend)));
 }
 
+// Level 1 is always open; any other level once the one before it is done.
+function isLevelOpen(index) {
+  return Number.isInteger(index) && index >= 0 && index < LEVELS.length
+    && (index === 0 || progress.levelsDone.includes(index - 1));
+}
+
 // Where Continue goes: the first level not done yet, or null when they all are.
 function firstLevelNotDone() {
   const index = LEVELS.findIndex((_, i) => !progress.levelsDone.includes(i));
@@ -222,6 +271,7 @@ function updateEnding(ms, now) {
 }
 
 function backToTitle() {
+  if (!ending) return;
   stage.scene.remove(ending.root);
   ending = null;
   stage.setView(null);
@@ -234,6 +284,19 @@ function backToTitle() {
 let lastTime = performance.now();
 
 function frame(now) {
+  try {
+    update(now);
+  } catch (error) {
+    // Stop here rather than repeat the same error many times a second.
+    console.error(error);
+    window.showProblem?.('Something went wrong and the game stopped. Reload the page to carry on: '
+      + 'your finished levels are saved.');
+    return;
+  }
+  requestAnimationFrame(frame);
+}
+
+function update(now) {
   // After a hiccup (like switching tabs), carry on instead of jumping ahead.
   const ms = Math.min(Math.max(now - lastTime, 0), 50);
   lastTime = now;
@@ -249,12 +312,12 @@ function frame(now) {
   stage.update(ms, now, screen === 'title' || screen === 'ending' ? null : view.focus);
   debug?.update();
   stage.render();
-  requestAnimationFrame(frame);
 }
 
 // The title shows straight away. Play can be pressed once the models have loaded.
 setScreen('title');
 ui.setMuted(sound.muted);
+ui.setMusic(sound.music);
 showFriends();
 const assets = await loadAssets();
 loadLevel(0);

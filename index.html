@@ -65,7 +65,10 @@
           <li><kbd>Esc</kbd> Pause</li>
         </ul>
         <p class="small">Made by Maliha Nahiyan Srotosshini for CGDD F26</p>
-        <button class="link-button" data-action="credits">Credits</button>
+        <p class="title-links">
+          <button class="link-button music-button" data-action="music">Music: on</button>
+          <button class="link-button" data-action="credits">Credits</button>
+        </p>
       </div>
     </section>
 
@@ -87,6 +90,7 @@
         <h2>Paused</h2>
         <button class="main-button" data-action="resume">Resume</button>
         <button data-action="restart">Restart level</button>
+        <button class="music-button" data-action="music">Music: on</button>
         <button id="mute-button" data-action="mute">Mute</button>
       </div>
     </section>
@@ -124,8 +128,17 @@
       </div>
     </section>
 
+    <!-- Shown over everything when the game can't carry on. src/problem.js fills it in. -->
+    <div id="problem" hidden>
+      <div class="card panel" role="alert">
+        <h2>Oh no!</h2>
+        <p id="problem-text"></p>
+        <button class="main-button" onclick="location.reload()">Reload</button>
+      </div>
+    </div>
   </div>
 
+  <script src="./src/problem.js"></script>
   <script type="module" src="./src/main.js"></script>
 </body>
 </html>

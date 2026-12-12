@@ -317,12 +317,40 @@ h1 span:nth-child(5n + 5) { background: var(--terracotta); }
   cursor: default;
 }
 
+/* ---------- The problem card ---------- */
+
+/* Over everything, with the room dimmed behind it. */
+#problem {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 16px;
+  background: rgba(60, 45, 30, 0.45);
+}
+
+#problem[hidden] {
+  display: none;
+}
+
+#problem .panel {
+  max-width: 420px;
+}
+
 /* ---------- Credits ---------- */
 
-/* A quiet button that looks like a link, under the creator line on the title. */
+/* Quiet buttons that look like links, under the creator line on the title. */
+#ui .title-links {
+  display: flex;
+  justify-content: center;
+  gap: 18px;
+  margin: -10px 0 0;
+}
+
 #ui .panel .link-button {
   min-width: 0;
-  margin-top: -10px;
   padding: 0 4px;
   border: none;
   font-size: 18px;

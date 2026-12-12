@@ -84,8 +84,12 @@ export function createUI(actions) {
 
   find('ui').addEventListener('click', (event) => {
     const button = event.target.closest('[data-action]');
-    if (!button) return;
+    if (!button || button.disabled || !actions[button.dataset.action]) return;
     button.blur(); // so that Space or Enter doesn't press it again while playing
+    // A quick double click would press a button twice, and the second press would land on the
+    // next screen (two clicks on Next would skip a level). A button on a screen that has
+    // already gone away does nothing.
+    if (button.closest('.screen')?.hidden || button.closest('[hidden]')) return;
     actions[button.dataset.action](button.dataset);
   });
 
@@ -131,6 +135,14 @@ export function createUI(actions) {
         const label = done.includes(i) ? FRIEND_ICONS[friend] : i + 1;
         return `<li><button data-action="level" data-level="${i}" aria-label="Level ${i + 1}"${isOpen ? '' : ' disabled'}>${label}</button></li>`;
       }).join('');
+    },
+
+    // There's a Music button on the title and one in the pause menu.
+    setMusic(on) {
+      for (const button of document.querySelectorAll('.music-button')) {
+        button.textContent = on ? 'Music: on' : 'Music: off';
+        button.setAttribute('aria-pressed', String(on));
+      }
     },
 
     setMuted(muted) {
