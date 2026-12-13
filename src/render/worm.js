@@ -17,7 +17,8 @@ const FADE_START_MS = 250;                 // ...then fade away
 const FADE_MS = 450;
 
 export function createWorm(assets) {
-  const parts = [assets.create('worm_head'), assets.create('worm_body'), assets.create('worm_body')].map((model) => {
+  const parts = ['worm_head', 'worm_body1', 'worm_body2'].map((name) => {
+    const model = assets.create(name);
     ownMaterials(model); // its own copies, so fading it doesn't fade anything else
     return makeMover(model);
   });

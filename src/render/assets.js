@@ -99,7 +99,7 @@ async function loadOne(name, settings, loader, available) {
 // and very shiny, so nothing about them is trusted.
 // Returns a group whose origin is the centre of the tile the model stands on.
 export function normalizeModel(model, settings) {
-  const { fit, anchor, stretch, rotY, scaleMul, offset, matteify, mustBeCube } = { ...DEFAULTS, ...settings };
+  const { fit, anchor, stretch, rotY, scaleMul, offset, brighten, bumps, matteify, mustBeCube } = { ...DEFAULTS, ...settings };
 
   // Turn it first, so that its width, height and depth are measured the way the camera sees them.
   const turned = new THREE.Group();
@@ -136,8 +136,13 @@ export function normalizeModel(model, settings) {
   fitted.position.y += offset[1];
   fitted.position.z += offset[2];
 
-  // 5 and 6. Less shiny, and casting and catching shadows.
+  // 5 and 6. The right look for this room, and casting and catching shadows.
   if (matteify) makeMatte(fitted);
+  forEachMaterial(fitted, (material) => {
+    material.color?.multiplyScalar(brighten);
+    material.normalScale?.multiplyScalar(bumps);
+    if (material.map) material.map.anisotropy = 4; // crisper where a surface is seen at an angle
+  });
   setShadows(fitted);
 
   const result = new THREE.Group();

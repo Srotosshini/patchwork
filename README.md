@@ -80,7 +80,7 @@ each file and uses the coloured placeholder for the missing ones.
 1. Save the GLB file in `models/` with its exact name, all lowercase (the names are in
    `src/render/assets.config.js`, and prompts for making them are in `reference/model_prompts.md`).
 2. Open the asset viewer (`#assets`) and check that it shows in green, fits its box and faces you.
-3. If it faces the wrong way or sits a little off, change `rotY`, `scaleMul` or `offset` for it
+3. If it looks too dark or grainy, change `brighten` or `bumps`. If it faces the wrong way or sits a little off, change `rotY`, `scaleMul` or `offset` for it
    in `src/render/assets.config.js`.
 
 Any model that's missing or won't load is replaced by a coloured placeholder, with a warning in the

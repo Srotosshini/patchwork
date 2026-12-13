@@ -1,6 +1,6 @@
 # Models to make with Tripo AI
 
-The game uses 23 models and one optional wall picture. Until a file exists, the game shows a
+The game uses 24 models and one optional wall picture. Until a file exists, the game shows a
 coloured placeholder, so you can make them in any order and test as you go. The order below puts
 what the player looks at most first.
 
@@ -33,9 +33,10 @@ matching `reference/concept.png`. Keep it when you change a prompt.
 ## Checklist
 
 **1. The Worm and the level** (seen all the time)
-- [ ] `worm_head.glb`
-- [ ] `worm_body.glb`
-- [ ] `platform_block.glb`
+- [x] `worm_head.glb`
+- [x] `worm_body1.glb`
+- [x] `worm_body2.glb`
+- [x] `platform_block.glb`
 - [ ] `crate.glb`
 - [ ] `thorns.glb`
 - [ ] `creation_spot.glb`
@@ -73,8 +74,8 @@ The Worm's head, with its face. **Fits:** 1 × 1 × 1 tile, centred. **Faces:** 
 
 > A single cute plush caterpillar head, round like a soft ball, pale lilac felt with visible hand stitching, two small shiny black eyes, a tiny smile, soft pink cheeks and two very short stubby antennae. Only the head, no body. Cozy hand-painted storybook style, warm soft colours, matte fabric texture. Seen straight from the front, centred, on a plain light grey background, no shadow, no text.
 
-## worm_body.glb
-One body segment, used for the middle and the tail. **Fits:** 0.9 × 0.9 × 0.9, centred. **Faces:** the camera (any side works).
+## worm_body1.glb and worm_body2.glb
+The body: `worm_body1` is the middle segment and `worm_body2` is the tail. **Fits:** 0.9 × 0.9 × 0.9, centred. **Faces:** the camera (any side works).
 
 > A single plush caterpillar body segment, a soft round felt ball in pale lilac, slightly darker than a pastel lilac, with a visible stitched seam around its middle and a few tiny embroidered dots. No face, no legs. Cozy hand-painted storybook style, warm soft colours, matte fabric texture. Seen straight from the front, centred, on a plain light grey background, no shadow, no text.
 

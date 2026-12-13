@@ -10,6 +10,9 @@
 //   rotY       turn it around the up axis, in degrees, if the front doesn't face the camera
 //   scaleMul   make it a bit bigger (1.1) or smaller (0.9) after fitting
 //   offset     [x, y, z] nudge, in tiles, after fitting
+//   brighten   make its colours lighter (1.5) or darker (0.8); the room's lighting darkens textures
+//   bumps      how strong its fine surface bumps are: 1 as made, 0 smooth. Strong bumps look grainy
+//              when the model is small on screen
 //   matteify   true: make it less shiny (metalness at most 0.2, roughness at least 0.6)
 
 import {
@@ -20,12 +23,13 @@ import {
 export const FRIENDS = ['button', 'spool', 'ribbon', 'safetypin', 'bead', 'thimble'];
 
 export const ASSETS = {
-  worm_head: { fit: [1, 1, 1], anchor: 'center', placeholder: createWormHead },
-  worm_body: { fit: [0.9, 0.9, 0.9], anchor: 'center', placeholder: createWormBody },
+  worm_head: { fit: [1, 1, 1], anchor: 'center', scaleMul: 1.12, offset: [0, 0.06, 0], brighten: 1.5, bumps: 0.4, placeholder: createWormHead },
+  worm_body1: { fit: [0.9, 0.9, 0.9], anchor: 'center', rotY: 40, offset: [0, -0.04, 0], brighten: 1.5, bumps: 0.4, placeholder: createWormBody }, // the middle
+  worm_body2: { fit: [0.9, 0.9, 0.9], anchor: 'center', offset: [0, -0.09, 0], brighten: 1.5, bumps: 0.4, placeholder: createWormBody }, // the tail
   crate: { fit: [0.94, 0.94, 0.94], anchor: 'bottom', placeholder: createCrate },
   thorns: { fit: [1, 0.6, 0.8], anchor: 'bottom', stretch: 'x', placeholder: createThorns },
   creation_spot: { fit: [1.2, 1.5, 0.6], anchor: 'bottom', placeholder: createCreationSpot },
-  platform_block: { fit: [1, 1, 1], anchor: 'center', stretch: 'all', mustBeCube: true, placeholder: createGround },
+  platform_block: { fit: [1, 1, 1], anchor: 'center', stretch: 'all', brighten: 1.7, mustBeCube: true, placeholder: createGround },
 
   // Background props. They sit behind the level (backdrop.js says where), never on the grid.
   decor_plant: { fit: [1.4, 1.8, 1.4], placeholder: createDecorPlant },
@@ -48,6 +52,8 @@ export const DEFAULTS = {
   rotY: 0,
   scaleMul: 1,
   offset: [0, 0, 0],
+  brighten: 1,
+  bumps: 1,
   matteify: true,
   mustBeCube: false,
 };

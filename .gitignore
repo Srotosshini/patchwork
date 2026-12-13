@@ -1,4 +1,6 @@
 # OS clutter, never part of the game
 node_modules/
+# the full-size models from Tripo: too big for GitHub. The game uses the light ones in models/
+models_original/
 .DS_Store
 Thumbs.db
