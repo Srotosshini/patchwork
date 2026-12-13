@@ -206,6 +206,37 @@ export function houseTexture(roofColors) {
   return toTexture(canvas);
 }
 
+// Wedges of cloth fanning out from the middle, like a sunburst, with stitches along each one.
+export function burstTexture(colors) {
+  const [canvas, context] = newCanvas(1024, 1024);
+  const wedges = colors.length * 2;
+  const turn = (Math.PI * 2) / wedges;
+  context.translate(512, 512);
+  for (let i = 0; i < wedges; i++) {
+    context.save();
+    context.rotate(i * turn);
+    const wedge = new Path2D();
+    wedge.moveTo(0, 0);
+    wedge.lineTo(800, 0);
+    wedge.lineTo(800 * Math.cos(turn), 800 * Math.sin(turn));
+    wedge.closePath();
+    context.fillStyle = colors[i % colors.length];
+    context.fill(wedge);
+    context.strokeStyle = SEAM;
+    context.lineWidth = 3;
+    context.stroke(wedge);
+    context.beginPath();
+    context.moveTo(70, 9);
+    context.lineTo(800, 9);
+    context.strokeStyle = 'rgba(255, 255, 255, 0.9)';
+    context.lineWidth = 4;
+    context.setLineDash([15, 12]);
+    context.stroke();
+    context.restore();
+  }
+  return toTexture(canvas);
+}
+
 // A round felt sun with stitched rays, and a soft halo.
 export function sunTexture() {
   const [canvas, context] = newCanvas(512, 512);

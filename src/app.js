@@ -20,6 +20,7 @@ import { createLevelView } from './render/levelView.js';
 import { createBackdrop } from './render/backdrop.js';
 import { createEnding } from './render/ending.js';
 import { createMeadow } from './render/meadow.js';
+import { createPortrait } from './render/portrait.js';
 import { createDebugOverlay } from './render/debug.js';
 import { createHints } from './ui/hints.js';
 import { createUI } from './ui/ui.js';
@@ -46,6 +47,7 @@ let view;         // the picture side of it
 let backdrop;     // the room behind it
 let ending = null; // the film that's on after the last level: first ending.js, then meadow.js
 let washedFor = 0; // how long the light between the two films has been growing, in ms
+let portrait = null; // the new friend dancing on the win card
 let debug = null; // the ?debug overlay
 let endedFor = 0; // how long ago the level was won or lost, in ms
 
@@ -230,13 +232,15 @@ function updatePlaying(ms, now) {
 }
 
 function completeLevel() {
-  const { friend } = game.state.level;
+  const { friend, itemName } = game.state.level;
   if (!progress.levelsDone.includes(levelIndex)) progress.levelsDone.push(levelIndex);
   if (!progress.friends.includes(friend)) progress.friends.push(friend);
   saveProgress(progress);
   showFriends();
-  ui.setNewFriend(friend, levelIndex + 1 === LEVELS.length);
+  portrait = createPortrait(assets, friend);
+  ui.setNewFriend({ name: itemName, awake: progress.friends.length, total: FRIEND_ORDER.length, isLastLevel: levelIndex + 1 === LEVELS.length });
   setScreen('complete');
+  sound.play('celebrate');
 }
 
 // ---------- Progress and the title ----------
@@ -354,6 +358,10 @@ function update(now) {
   }
   backdrop.update(ms, now);
   stage.update(ms, now, screen === 'title' || screen === 'ending' ? null : view.focus);
+  if (screen === 'complete') {
+    portrait.update(ms, now);
+    stage.drawPortrait(portrait, ui.portraitCanvas);
+  }
   debug?.update();
   stage.render();
 }

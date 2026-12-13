@@ -193,6 +193,19 @@ export function createStage(canvas, { ortho = false } = {}) {
     render() {
       renderer.render(scene, camera);
     },
+    // Draws a little scene of its own (see portrait.js) onto a square canvas on the page. It borrows
+    // a corner of the game's picture for a moment, so call it before render(), which paints over it.
+    drawPortrait(portrait, target) {
+      const size = Math.min(target.width, canvas.width, canvas.height);
+      const cssSize = size / renderer.getPixelRatio();
+      renderer.setScissorTest(true);
+      renderer.setScissor(0, 0, cssSize, cssSize);
+      renderer.setViewport(0, 0, cssSize, cssSize);
+      renderer.render(portrait.scene, portrait.camera);
+      target.getContext('2d').drawImage(canvas, 0, canvas.height - size, size, size, 0, 0, target.width, target.height);
+      renderer.setScissorTest(false);
+      renderer.setViewport(0, 0, window.innerWidth, window.innerHeight);
+    },
   };
 }
 

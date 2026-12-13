@@ -572,23 +572,157 @@ button {
 
 /* ---------- The new friend ---------- */
 
-#new-friend svg {
-  display: block;
-  width: 130px;
-  margin: 26px 0 6px;
-  transform-origin: bottom;
-  animation: bounce 0.9s infinite;
+#ui #complete-card {
+  position: relative;
+  margin: auto;
+  gap: 12px;
+  max-width: 480px;
+  padding-top: 74px;
+  animation: card-pop 0.6s cubic-bezier(0.3, 1.5, 0.5, 1);
 }
 
-@keyframes bounce {
-  0%, 100% { transform: scale(1.1, 0.88); animation-timing-function: ease-out; }
-  20% { transform: scale(0.95, 1.06); animation-timing-function: ease-out; }
-  50% { transform: translateY(-26px); animation-timing-function: ease-in; }
-  80% { transform: scale(0.95, 1.06); animation-timing-function: ease-in; }
+@keyframes card-pop {
+  from { opacity: 0; transform: scale(0.6) rotate(-4deg); }
+}
+
+/* Little flags on a string along the top of the card. */
+.bunting {
+  position: absolute;
+  top: 12px;
+  left: 14px;
+  right: 14px;
+  display: flex;
+  justify-content: space-between;
+}
+
+/* Its string, sagging in the middle. */
+.bunting::before {
+  content: '';
+  position: absolute;
+  inset: -14px 0 auto;
+  height: 30px;
+  border-bottom: 2px solid var(--stitch);
+  border-radius: 50%;
+}
+
+.bunting i {
+  width: 34px;
+  height: 38px;
+  background: var(--pink);
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
+  transform-origin: top;
+  animation: flutter 1.6s ease-in-out infinite alternate;
+}
+
+/* The flags hang lower in the middle, like the string. */
+.bunting i:nth-child(2), .bunting i:nth-child(8) { margin-top: 6px; }
+.bunting i:nth-child(3), .bunting i:nth-child(7) { margin-top: 10px; }
+.bunting i:nth-child(4), .bunting i:nth-child(6) { margin-top: 13px; }
+.bunting i:nth-child(5) { margin-top: 14px; }
+.bunting i:nth-child(5n + 2), #confetti i:nth-child(5n + 2) { background: var(--yellow); }
+.bunting i:nth-child(5n + 3), #confetti i:nth-child(5n + 3) { background: var(--blue); }
+.bunting i:nth-child(5n + 4), #confetti i:nth-child(5n + 4) { background: var(--sage); }
+.bunting i:nth-child(5n + 5), #confetti i:nth-child(5n + 5) { background: var(--terracotta); }
+.bunting i:nth-child(even) { animation-delay: -0.8s; }
+
+@keyframes flutter {
+  from { transform: rotate(-7deg); }
+  to { transform: rotate(7deg); }
+}
+
+/* A round patch with the friend on it. */
+#new-friend {
+  width: 240px;
+  height: 240px;
+  padding: 10px;
+  border-radius: 50%;
+  background: var(--terracotta);
+  box-shadow: 0 4px 12px rgb(84 64 47 / 30%);
+  outline: 3px dashed #fff6e2;
+  outline-offset: -8px;
+  animation: card-pop 0.7s cubic-bezier(0.3, 1.8, 0.5, 1) 0.15s backwards;
+}
+
+#new-friend canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+}
+
+#ui #new-friend-name {
+  font-size: 40px;
+  line-height: 1.1;
+  animation: card-pop 0.6s cubic-bezier(0.3, 1.8, 0.5, 1) 0.55s backwards;
+}
+
+#friend-count {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  margin-bottom: 4px;
+}
+
+#friend-hearts {
+  display: flex;
+  gap: 6px;
+}
+
+#friend-hearts svg {
+  display: block;
+  width: 32px;
+  fill: #e6d8bd;
+}
+
+#friend-hearts .awake svg { fill: #e08a84; }
+
+#friend-hearts .stitches {
+  fill: none;
+  stroke: rgb(255 250 235 / 85%);
+  stroke-width: 4;
+  stroke-dasharray: 9 6;
+}
+
+#friend-hearts .newest {
+  animation: pop 0.7s cubic-bezier(0.3, 2.2, 0.5, 1) 0.9s backwards;
+}
+
+#confetti {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+#confetti i {
+  position: absolute;
+  top: -30px;
+  width: var(--size);
+  height: calc(var(--size) * 0.7);
+  border-radius: 2px;
+  background: var(--pink);
+  animation: confetti-fall 4s linear infinite;
+}
+
+@keyframes confetti-fall {
+  0% { transform: none; }
+  25% { transform: translate(var(--sway), 27vh) rotate3d(1, 1, 0.4, 200deg); }
+  50% { transform: translate(0, 54vh) rotate3d(1, 1, 0.4, 400deg); }
+  75% { transform: translate(var(--sway), 81vh) rotate3d(1, 1, 0.4, 600deg); }
+  100% { transform: translate(0, 110vh) rotate3d(1, 1, 0.4, 800deg); }
+}
+
+/* A low window: everything a bit smaller. */
+@media (max-height: 720px) {
+  #ui #complete-card { gap: 6px; padding: 58px 36px 20px; }
+  #new-friend { width: 170px; height: 170px; }
+  #ui #new-friend-name { font-size: 30px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  #new-friend svg { animation: none; }
+  #confetti { display: none; }
+  .bunting i, #ui #complete-card, #new-friend, #ui #new-friend-name, #friend-hearts .newest { animation: none; }
 }
 
 /* ---------- The asset viewer (#assets) ---------- */

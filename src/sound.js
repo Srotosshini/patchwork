@@ -143,6 +143,13 @@ export function createSound({ muted = false, music = true } = {}) {
         note({ freq, type: 'triangle', delay: i * 0.11, length: 0.4, volume: 0.1 });
       });
     },
+    // A happy little fanfare, for the new friend's card.
+    celebrate() {
+      [[784, 0], [784, 0.14], [784, 0.28], [1047, 0.42], [988, 0.66], [1047, 0.8]].forEach(([freq, delay]) => {
+        note({ freq, type: 'triangle', delay, length: 0.3, volume: 0.07 });
+        note({ freq: freq / 2, delay, length: 0.3, volume: 0.05 });
+      });
+    },
     // A soft little "whoop" going down, like taking something back.
     undo: () => note({ freq: 700, to: 420, type: 'triangle', length: 0.12, volume: 0.05 }),
     gameover() {
@@ -152,7 +159,7 @@ export function createSound({ muted = false, music = true } = {}) {
   };
 
   return {
-    // name: 'step', 'push', 'thud', 'pickup', 'awaken', 'undo' or 'gameover'
+    // name: 'step', 'push', 'thud', 'pickup', 'awaken', 'celebrate', 'undo' or 'gameover'
     play(name) {
       if (!context || isMuted || context.state !== 'running' || !SOUNDS[name]) return;
       try {

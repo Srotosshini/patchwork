@@ -1,6 +1,11 @@
 // Everything you see on top of the 3D picture: the title, the cards and the panels.
 // The words and layout are in index.html, and the look is in styles.css.
 
+// A felt heart with stitches, one for each friend on the win card.
+const HEART = `
+  <svg viewBox="0 0 100 92"><path d="M50 88 C10 60 2 38 8 22 C16 2 42 2 50 24 C58 2 84 2 92 22 C98 38 90 60 50 88 Z"/>
+  <path class="stitches" d="M50 76 C20 54 13 38 18 26 C24 13 42 14 50 38 C58 14 76 13 82 26 C87 38 80 54 50 76 Z"/></svg>`;
+
 // A small drawing of each awakened friend, one for each level.
 const FRIEND_ICONS = {
   button: `
@@ -100,6 +105,8 @@ export function createUI(actions) {
     element.classList.add(className);
   }
 
+  const titleCase = (words) => words.replace(/\b\w/g, (c) => c.toUpperCase());
+
   const icons = (friends) => friends.map((friend) => `<li>${FRIEND_ICONS[friend]}</li>`).join('');
 
   // Only touches the page when the words really change.
@@ -109,6 +116,9 @@ export function createUI(actions) {
   }
 
   return {
+    // Where the new friend is drawn, on the win card.
+    portraitCanvas: document.querySelector('#new-friend canvas'),
+
     // Shows one screen: 'title', 'playing', 'paused', 'gameover', 'complete', 'ending' or 'credits'.
     showScreen(name) {
       hud.hidden = name === 'title' || name === 'ending' || name === 'credits';
@@ -179,7 +189,7 @@ export function createUI(actions) {
     // Shows the level's number and name for a moment, with the warm blink.
     showLevelBanner(number, itemName) {
       find('level-banner-number').textContent = `Level ${number}`;
-      find('level-banner-name').textContent = `The ${itemName.replace(/\b\w/g, (c) => c.toUpperCase())}`;
+      find('level-banner-name').textContent = `The ${titleCase(itemName)}`;
       replay(find('level-banner'), 'show');
       this.fadeIn();
     },
@@ -190,8 +200,22 @@ export function createUI(actions) {
     },
 
     // Prepares the Level Complete panel. The last level also offers Replay, before the ending.
-    setNewFriend(friend, isLastLevel) {
-      find('new-friend').innerHTML = FRIEND_ICONS[friend];
+    //   name          what the friend is called, like 'safety pin'
+    //   awake, total  how many friends are awake so far, out of how many
+    setNewFriend({ name, awake, total, isLastLevel }) {
+      find('new-friend-name').textContent = `Hello, ${titleCase(name)}!`;
+      find('friend-hearts').innerHTML = Array.from({ length: total }, (_, i) => (
+        `<li class="${i < awake ? 'awake' : ''}${i === awake - 1 ? ' newest' : ''}">${HEART}</li>`
+      )).join('');
+      find('friend-count-text').textContent = awake === total
+        ? `All ${total} friends are awake!`
+        : `${awake} of ${total} friends awake`;
+      // Scraps of cloth raining down, each a little different.
+      find('confetti').innerHTML = Array.from({ length: 46 }, () => {
+        const random = (from, to) => (from + Math.random() * (to - from)).toFixed(2);
+        return `<i style="left:${random(0, 100)}%; --size:${random(9, 19)}px; --sway:${random(-70, 70)}px; `
+          + `animation-duration:${random(3.2, 6)}s; animation-delay:${random(-1, 3)}s"></i>`;
+      }).join('');
       find('replay-button').hidden = !isLastLevel;
     },
 

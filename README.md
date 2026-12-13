@@ -153,7 +153,7 @@ in `src/game/state.js`. None of them use any graphics.
 - `src/game/`: the rules, levels, undo and restart (no graphics)
 - `src/render/`: everything 3D: the stage, models, the level, the Worm, the backdrop and the ending
   (`ground.js` builds the wooden beams, `foliage.js` grows the ivy, `meadow.js` is the end scene
-  outdoors and `quilt.js` paints its patchwork)
+  outdoors, `quilt.js` paints its patchwork, and `portrait.js` is the friend dancing on the win card)
 - `src/ui/`: the cards and panels, and their look
 - `textures/`: the wood for the beams and panels, cut from the `platform_block` model
 - `src/sound.js`: the soft sounds, made by the browser (there are no sound files)
