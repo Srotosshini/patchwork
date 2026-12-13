@@ -138,12 +138,7 @@ export function createMeadow(assets, sound) {
     const bend = Math.min((1 - t) * 6, 1);
     if (isCrawling) worm.startMove({ x: 1, y: 0 }); // looking where it's going
     worm.tick(ms, now);
-    worm.parts.forEach((part, i) => {
-      const hump = bend * Math.max(Math.sin(headX * 2.6 + i * 1.5), 0);
-      const x = headX - i * (1 - 0.06 * bend);
-      part.holder.position.set(x, 0.24 * hump + cheerAt(x), 0);
-      worm.setStretch(i, hump);
-    });
+    worm.crawl(headX, 0, bend, cheerAt);
     const steps = Math.floor((headX - WORM_FROM) / 1.2);
     if (isCrawling && steps > stepsDone) sound.play('step');
     stepsDone = steps;

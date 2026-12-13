@@ -179,8 +179,10 @@ class Shape {
     geometry.setAttribute('uv', new THREE.Float32BufferAttribute(this.uvs, 2));
     geometry.setAttribute('color', new THREE.Float32BufferAttribute(this.shades, 3));
     geometry.setIndex(this.indexes);
+    const map = pictures.get(picture) ?? null;
+    if (map && repeats) map.wrapS = map.wrapT = THREE.RepeatWrapping;
     const mesh = new THREE.Mesh(geometry, new THREE.MeshStandardMaterial({
-      map: loadWood(picture, repeats), color, vertexColors: true, roughness: 0.9,
+      map, color: map ? color : '#6b4f3a', vertexColors: true, roughness: 0.9,
     }));
     mesh.castShadow = true;
     mesh.receiveShadow = true;
@@ -190,15 +192,19 @@ class Shape {
 
 const pictures = new Map(); // loaded once, then shared by every level
 
-function loadWood(file, repeats) {
-  if (!pictures.has(file)) {
-    const texture = new THREE.TextureLoader().load(`./textures/${file}`);
-    texture.colorSpace = THREE.SRGBColorSpace;
-    texture.anisotropy = 4;
-    if (repeats) texture.wrapS = texture.wrapT = THREE.RepeatWrapping;
-    pictures.set(file, texture);
-  }
-  return pictures.get(file);
+// Call this before making any ground, so the wood never shows up late. If a picture won't load,
+// the ground is simply plain brown.
+export async function loadWoodPictures() {
+  await Promise.all(['panel.jpg', 'planks.jpg'].map(async (file) => {
+    try {
+      const texture = await new THREE.TextureLoader().loadAsync(`./textures/${file}`);
+      texture.colorSpace = THREE.SRGBColorSpace;
+      texture.anisotropy = 4;
+      pictures.set(file, texture);
+    } catch {
+      console.warn(`Patchwork: couldn't load textures/${file}, so plain wood is used.`);
+    }
+  }));
 }
 
 // Low rounded cushions, overlapping so they read as one soft layer.

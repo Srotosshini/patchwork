@@ -19,15 +19,33 @@ const TWIRL = HOPS[2];
 
 let burst = null; // painted once, then kept for the next friend
 
-export function createPortrait(assets, friendName) {
-  burst ??= burstTexture(['#f6dd9c', '#f3c9c0', '#fbeecb', '#b9d6e6', '#f6dd9c', '#cfe0b6', '#fbeecb', '#e6cde9']);
-  const calm = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false;
-
+function createLitScene() {
   const scene = new THREE.Scene();
   scene.add(new THREE.HemisphereLight('#f2f6ff', '#9a8f9c', 2.2));
   const sun = new THREE.DirectionalLight('#ffeacb', 2.6);
   sun.position.set(2, 3, 4);
   scene.add(sun);
+  return scene;
+}
+
+// The friend standing still on a plain colour, for a small picture: the friends bar, the level row.
+export function createStillPortrait(assets, friendName, color) {
+  const scene = createLitScene();
+  scene.background = new THREE.Color(color);
+  const model = assets.create(`friend_${friendName}_alive`);
+  ownMaterials(model);
+  scene.add(model);
+  const camera = new THREE.PerspectiveCamera(25, 1, 0.1, 20);
+  camera.position.set(0, 0.25, 2.95);
+  camera.lookAt(0, 0.02, 0);
+  return { scene, camera };
+}
+
+export function createPortrait(assets, friendName) {
+  burst ??= burstTexture(['#f6dd9c', '#f3c9c0', '#fbeecb', '#b9d6e6', '#f6dd9c', '#cfe0b6', '#fbeecb', '#e6cde9']);
+  const calm = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false;
+
+  const scene = createLitScene();
 
   const rays = new THREE.Mesh(
     new THREE.PlaneGeometry(5, 5),

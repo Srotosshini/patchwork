@@ -1,12 +1,12 @@
 // Starts the game and runs it: keys -> rules -> animation -> picture, many times a second.
 //
 // The game is always on one screen:
-//   'title'     before Play, and after the ending
+//   'title'     the start screen: before Play, and after the ending
 //   'playing'   the only one where the Worm listens to keys
 //   'paused'
 //   'gameover'  a little while after the Worm dies
 //   'complete'  a little while after the level is won
-//   'ending'    the two films after the last level, then The End and the thank you
+//   'film'      the opening story before level 1, and the two ending films, then The End
 //   'credits'   opened from the title
 
 import { LEVELS } from './game/levels.js';
@@ -20,14 +20,17 @@ import { createLevelView } from './render/levelView.js';
 import { createBackdrop } from './render/backdrop.js';
 import { createEnding } from './render/ending.js';
 import { createMeadow } from './render/meadow.js';
-import { createPortrait } from './render/portrait.js';
+import { loadWoodPictures } from './render/ground.js';
+import { createIntro } from './render/intro.js';
+import { createTitleScene } from './render/titleScene.js';
+import { createPortrait, createStillPortrait } from './render/portrait.js';
 import { createDebugOverlay } from './render/debug.js';
 import { createHints } from './ui/hints.js';
 import { createUI } from './ui/ui.js';
 
 const GAME_OVER_DELAY_MS = 900; // time to see what happened before the panel appears
 const COMPLETE_DELAY_MS = 500;
-const WASH_MS = 900; // how long the light between the two ending films takes to fill the screen (see styles.css)
+const WASH_MS = 900; // how long the light at the end of a film takes to fill the screen (see styles.css)
 
 const GAME_OVER_TEXT = {
   thorns: 'Oops! Tangled up!',
@@ -35,6 +38,7 @@ const GAME_OVER_TEXT = {
 };
 
 const FRIEND_ORDER = LEVELS.map((level) => level.friend);
+const PICTURE_COLORS = ['#f6dd9c', '#cfe0b6', '#b9d6e6', '#f3c9c0', '#fbe3b4', '#b9d6e6']; // behind each friend's picture
 
 // Extras in the address: ?ortho for a completely flat view,
 // ?debug for the grid, tile coordinates and the box around each object.
@@ -45,8 +49,10 @@ let levelIndex = 0;
 let game;         // the rules side of the current level
 let view;         // the picture side of it
 let backdrop;     // the room behind it
-let ending = null; // the film that's on after the last level: first ending.js, then meadow.js
-let washedFor = 0; // how long the light between the two films has been growing, in ms
+let titleScene = null; // the room on the start screen, while that's on
+let film = null;  // the film that's on: intro.js, ending.js or meadow.js
+let afterFilm = null; // what to do once the film is over and light has filled the screen
+let washedFor = 0; // how long that light has been growing, in ms
 let portrait = null; // the new friend dancing on the win card
 let debug = null; // the ?debug overlay
 let endedFor = 0; // how long ago the level was won or lost, in ms
@@ -78,7 +84,7 @@ canvas.addEventListener('webglcontextlost', (event) => {
 const hints = createHints();
 
 const ui = createUI({
-  play: () => startLevel(0),
+  play: startIntro,
   continue() {
     const index = firstLevelNotDone();
     if (index !== null) startLevel(index);
@@ -112,12 +118,12 @@ const ui = createUI({
     ui.setMusic(sound.music);
   },
   title: backToTitle,
-  skip: skipEnding,
+  skip: skipFilm,
   watchEnding() {
     if (screen === 'title' && firstLevelNotDone() === null) startEnding();
   },
   credits: () => setScreen('credits'),
-  closeCredits: showTitle,
+  closeCredits: () => setScreen('title'),
 });
 
 const input = createInput(window, {
@@ -128,12 +134,26 @@ const input = createInput(window, {
   onPause() {
     if (screen === 'playing') setScreen('paused');
     else if (screen === 'paused') setScreen('playing');
-    else if (screen === 'ending') skipEnding();
+    else if (screen === 'film') skipFilm();
   },
 });
 
 window.addEventListener('keydown', (event) => {
   if (screen === 'playing' && !event.repeat) hints.keyPressed();
+});
+
+// On the start screen the Worm watches the mouse, and everyone reacts to a click.
+window.addEventListener('pointermove', (event) => {
+  if (screen === 'title') titleScene?.pointAt(stage.roomPoint(event.clientX, event.clientY));
+});
+window.addEventListener('pointerdown', (event) => {
+  if (screen !== 'title' || event.target.closest('button, .card')) return;
+  titleScene?.poke(stage.roomPoint(event.clientX, event.clientY));
+});
+
+// Clicking the room mustn't take the keyboard away from Play, so Enter still works afterwards.
+window.addEventListener('mousedown', (event) => {
+  if (screen === 'title' && !event.target.closest('button')) event.preventDefault();
 });
 
 // Switching to another tab or app pauses the level, so the Worm is never left mid-puzzle unseen.
@@ -147,11 +167,21 @@ function setScreen(name) {
   ui.showScreen(name);
 }
 
+// Puts these in the 3D scene, in place of whatever was there.
+let onStage = [];
+
+function putOnStage(...roots) {
+  for (const root of onStage) stage.scene.remove(root);
+  onStage = roots;
+  stage.scene.add(...roots);
+}
+
 // ---------- Levels ----------
 
 function loadLevel(index) {
-  if (view) stage.scene.remove(view.root, backdrop.root);
   levelIndex = index;
+  titleScene = null;
+  film = null;
   const level = LEVELS[index];
   game = createGame(level);
   view = createLevelView(level, assets, sound, stage);
@@ -160,7 +190,8 @@ function loadLevel(index) {
     debug = createDebugOverlay(level, view.objects);
     view.root.add(debug.root);
   }
-  stage.scene.add(backdrop.root, view.root);
+  putOnStage(backdrop.root, view.root);
+  stage.setView(null);
   stage.setLevelSize(level.width, level.height);
   hints.clear();
   showNow();
@@ -245,6 +276,16 @@ function completeLevel() {
 
 // ---------- Progress and the title ----------
 
+// A small picture of every friend's model, for the friends bar and the level row.
+function takeFriendPictures() {
+  const canvas = document.createElement('canvas');
+  canvas.width = canvas.height = 144;
+  return Object.fromEntries(LEVELS.map(({ friend, itemName }, i) => {
+    stage.drawPortrait(createStillPortrait(assets, friend, PICTURE_COLORS[i % PICTURE_COLORS.length]), canvas);
+    return [friend, { url: canvas.toDataURL(), name: itemName }];
+  }));
+}
+
 // The friends bar, in level order.
 function showFriends() {
   ui.setFriends(FRIEND_ORDER.filter((friend) => progress.friends.includes(friend)));
@@ -263,67 +304,82 @@ function firstLevelNotDone() {
 }
 
 function showTitle() {
+  film = null;
+  titleScene = createTitleScene(assets, sound, progress.friends);
+  backdrop = createBackdrop(titleScene.size, assets);
+  putOnStage(backdrop.root, titleScene.root);
+  stage.setLevelSize(titleScene.size.width, titleScene.size.height);
+  stage.setView(titleScene.view);
   ui.setTitle({ friends: FRIEND_ORDER, done: progress.levelsDone, continueAt: firstLevelNotDone() });
   setScreen('title');
 }
 
-// ---------- The ending ----------
+// ---------- The films ----------
+
+// Shows a film. When it's over, light fills the screen and then next() is called.
+// Without a next, it stays on and shows The End.
+function startFilm(newFilm, next = null) {
+  titleScene = null;
+  film = newFilm;
+  afterFilm = next;
+  washedFor = 0;
+  if (film.windowCentre) { // indoors
+    backdrop = createBackdrop(film.size, assets, { windowCentre: film.windowCentre });
+    putOnStage(backdrop.root, film.root);
+  } else {
+    putOnStage(film.root);
+  }
+  stage.setLevelSize(film.size.width, film.size.height);
+  stage.setView(film.view);
+  setScreen('film');
+}
+
+function startIntro() {
+  startFilm(createIntro(assets, sound), () => startLevel(0));
+}
 
 function startEnding() {
-  stage.scene.remove(view.root, backdrop.root);
-  ending = createEnding(assets, sound);
-  washedFor = 0;
-  backdrop = createBackdrop(ending.size, assets, { windowCentre: ending.windowCentre });
-  stage.scene.add(backdrop.root);
-  showFilm();
-  setScreen('ending');
+  startFilm(createEnding(assets, sound), goOutdoors);
 }
 
 // Out of the window: the room is taken away and the meadow put in its place.
 function goOutdoors() {
-  stage.scene.remove(ending.root, backdrop.root);
-  ending = createMeadow(assets, sound);
+  startFilm(createMeadow(assets, sound));
   ui.setOutdoors(true);
-  showFilm();
 }
 
-function showFilm() {
-  stage.scene.add(ending.root);
-  stage.setLevelSize(ending.size.width, ending.size.height);
-  stage.setView(ending.view);
-}
-
-function updateEnding(ms, now) {
-  ending.update(ms, now);
-  if (!ending.isDone) {
-    ui.setCaption(ending.caption);
-  } else if (ending.isOutdoors) {
-    ui.showTheEnd();
-  } else {
-    // The room's film is over. Sunlight fills the screen, and when it clears we're outside.
+function updateFilm(ms, now) {
+  film.update(ms, now);
+  stage.setView(film.view);
+  ui.setDim(film.isDim ?? false);
+  if (!film.isDone) {
+    ui.setCaption(film.caption);
+  } else if (afterFilm) {
     if (washedFor === 0) ui.washWithLight();
     washedFor += ms;
-    if (washedFor >= WASH_MS) goOutdoors();
+    if (washedFor >= WASH_MS) afterFilm();
+  } else {
+    ui.showTheEnd();
   }
-  stage.setView(ending.view);
 }
 
-// Straight to the last cheer, then The End.
-function skipEnding() {
-  if (!ending || (ending.isOutdoors && ending.isDone)) return;
-  if (!ending.isOutdoors) goOutdoors();
+// The opening story skips to level 1, and the ending skips to the last cheer and The End.
+function skipFilm() {
+  if (!film || (!afterFilm && film.isDone)) return;
+  ui.setDim(false);
+  if (afterFilm && afterFilm !== goOutdoors) {
+    afterFilm();
+    return;
+  }
+  if (afterFilm) goOutdoors();
   ui.fadeIn();
-  ending.skip();
+  film.skip();
 }
 
 function backToTitle() {
-  if (!ending) return;
-  stage.scene.remove(ending.root);
-  ending = null;
+  if (!film) return;
   ui.setOutdoors(false);
   ui.fadeIn();
-  stage.setView(null);
-  loadLevel(0); // the room behind the title; this also takes the ending's backdrop away
   showTitle();
 }
 
@@ -349,15 +405,17 @@ function update(now) {
   const ms = Math.min(Math.max(now - lastTime, 0), 50);
   lastTime = now;
 
-  if (screen === 'ending') {
-    updateEnding(ms, now);
+  if (film) {
+    updateFilm(ms, now);
+  } else if (titleScene) {
+    titleScene.update(ms, now);
   } else {
     if (screen === 'playing') updatePlaying(ms, now);
     // The room keeps living on every screen: breathing, glows, dust and the camera drift.
     view.tick(ms, now);
   }
   backdrop.update(ms, now);
-  stage.update(ms, now, screen === 'title' || screen === 'ending' ? null : view.focus);
+  stage.update(ms, now, titleScene || film ? null : view.focus);
   if (screen === 'complete') {
     portrait.update(ms, now);
     stage.drawPortrait(portrait, ui.portraitCanvas);
@@ -370,9 +428,9 @@ function update(now) {
 setScreen('title');
 ui.setMuted(sound.muted);
 ui.setMusic(sound.music);
+const [assets] = await Promise.all([loadAssets(), loadWoodPictures()]);
+ui.setFriendPictures(takeFriendPictures());
 showFriends();
-const assets = await loadAssets();
-loadLevel(0);
 ui.setReady();
 showTitle();
 requestAnimationFrame(frame);

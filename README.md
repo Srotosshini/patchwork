@@ -116,10 +116,16 @@ To change a level, edit its map, then run `npm run solve` (see below). No level 
 the solver says it can be won.
 
 A brand-new level also needs a new friend. That means adding the name to `FRIENDS` in
-`src/render/assets.config.js` (in the same order as the levels), a small drawing in
-`FRIEND_ICONS` in `src/ui/ui.js`, and its two models (`friend_<name>_object.glb` and
-`friend_<name>_alive.glb`). Until the models exist, a placeholder shape is used. The ending
+`src/render/assets.config.js` (in the same order as the levels) and its two models
+(`friend_<name>_object.glb` and `friend_<name>_alive.glb`). Until the models exist, a placeholder shape is used. The ending
 stacks every friend in `FRIENDS`, so it grows by itself.
+
+## The start screen and the opening story
+
+On the start screen (`src/render/titleScene.js`) the Worm watches the mouse, friends you haven't woken
+yet are asleep, and everyone reacts to a click. Pressing Play shows a 15-second story
+(`src/render/intro.js`) before level 1. `Esc` or the Skip button skips it, and Continue and the level
+buttons go straight to a level. The story lines are the `CAPTIONS` at the top of `intro.js`.
 
 ## The ending
 

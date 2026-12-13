@@ -46,6 +46,21 @@ html, body {
   background: radial-gradient(circle at 78% 22%, transparent 45%, rgb(22 34 62 / 34%) 115%);
 }
 
+/* The sleepy blue shade at the start of the opening story. It lifts slowly. */
+#vignette::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: rgb(28 44 92 / 48%);
+  opacity: 0;
+  transition: opacity 1.2s;
+}
+
+.dim #vignette::after {
+  opacity: 1;
+  transition: none;
+}
+
 #curtain {
   position: fixed;
   inset: 0;
@@ -58,7 +73,7 @@ html, body {
   animation: blink 0.55s ease-out;
 }
 
-/* The sunlight between the two ending films. It's brightest from 36% (810 ms) to 50% (1125 ms),
+/* The sunlight at the end of a film. It's brightest from 36% (810 ms) to 50% (1125 ms),
    and WASH_MS in app.js changes the scene in between. */
 #curtain.wash {
   background: #fff6df;
@@ -180,9 +195,12 @@ button {
   gap: 8px;
 }
 
-#friends svg {
+#friends img {
   display: block;
-  width: 42px;
+  width: 46px;
+  border: 3px solid var(--paper);
+  border-radius: 50%;
+  box-shadow: 0 2px 6px rgb(34 48 74 / 30%);
 }
 
 #friends .pop {
@@ -326,18 +344,6 @@ button {
   font-size: 17px;
 }
 
-.key-list {
-  display: grid;
-  gap: 6px;
-  font-size: 18px;
-}
-
-.key-list li {
-  display: flex;
-  justify-content: space-between;
-  gap: 32px;
-}
-
 /* The title and The End: every letter is its own patch of fabric. */
 #ui .patches {
   display: flex;
@@ -367,14 +373,93 @@ button {
 .patches span:nth-child(5n + 4) { background: var(--blue); }
 .patches span:nth-child(5n + 5) { background: var(--terracotta); }
 
-/* The level select: one small patch per level, with its friend once it's done. */
-#level-select {
+/* ---------- The start screen ---------- */
+
+/* The logo and buttons at the top, the keys and credits along the bottom, the Worm in between. */
+#ui .screen[data-screen="title"] {
+  justify-content: space-between;
+  gap: 24px;
+  padding: clamp(14px, 5vh, 50px) 20px 18px;
+  background: none;
+}
+
+/* Nothing to see behind it yet. */
+#ui .screen[data-screen="title"].loading {
+  background: radial-gradient(circle at 50% 40%, #e6eef2, #a9c3d3);
+}
+
+#ui #title-top, #ui #title-bottom {
+  margin: 0;
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 6px;
+  gap: clamp(8px, 2vh, 18px);
 }
 
+#ui #title-top .patches {
+  margin: 0;
+  font-size: clamp(34px, min(8.6vw, 15vh), 124px);
+}
+
+/* The letters drop in one by one, then bob gently. */
+#title-top .patches span {
+  animation:
+    drop-in 0.7s cubic-bezier(0.3, 1.6, 0.5, 1) backwards,
+    bob 3s ease-in-out infinite alternate;
+  animation-delay: calc(var(--i, 0) * 70ms), calc(var(--i, 0) * -700ms);
+}
+
+#title-top .patches span:nth-child(2) { --i: 1; }
+#title-top .patches span:nth-child(3) { --i: 2; }
+#title-top .patches span:nth-child(4) { --i: 3; }
+#title-top .patches span:nth-child(5) { --i: 4; }
+#title-top .patches span:nth-child(6) { --i: 5; }
+#title-top .patches span:nth-child(7) { --i: 6; }
+#title-top .patches span:nth-child(8) { --i: 7; }
+#title-top .patches span:nth-child(9) { --i: 8; }
+
+@keyframes bob {
+  from { translate: 0 -0.035em; }
+  to { translate: 0 0.05em; }
+}
+
+#ui #tagline {
+  padding: 10px 24px;
+  text-align: center;
+}
+
+#ui #title-buttons {
+  flex-direction: row;
+  flex-wrap: wrap;
+  justify-content: center;
+  max-width: none;
+  padding: 0;
+}
+
+#title-buttons button {
+  padding: 12px 34px;
+  background: var(--paper);
+  box-shadow: 0 4px 0 #dcc6a2, 0 8px 16px rgb(34 48 74 / 25%);
+  transition: transform 0.15s;
+}
+
+#title-buttons .main-button {
+  min-width: 240px;
+  background: var(--terracotta);
+  box-shadow: 0 5px 0 #b97c5d, 0 9px 18px rgb(34 48 74 / 30%);
+  font-size: 32px;
+}
+
+#ui #title-buttons button:hover:enabled, #ui #level-buttons button:hover:enabled {
+  transform: translateY(-3px) rotate(-1.5deg);
+}
+
+/* Not faded while loading: it's the only thing to read. */
+#ui #title-buttons button:disabled {
+  opacity: 1;
+}
+
+/* The level row: one small patch per level, with its friend's picture once it's done. */
 #ui #level-buttons {
   margin: 0;
   padding: 0;
@@ -382,28 +467,72 @@ button {
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
-  gap: 8px;
+  gap: 10px;
 }
 
 #ui #level-buttons button {
   display: flex;
   justify-content: center;
   align-items: center;
-  min-width: 0;
-  width: 52px;
-  height: 52px;
-  padding: 4px;
-  font-size: 24px;
+  overflow: hidden;
+  width: 62px;
+  height: 62px;
+  padding: 0;
+  border: 3px solid var(--paper);
+  border-radius: 14px;
+  background: var(--paper);
+  box-shadow: 0 3px 8px rgb(34 48 74 / 30%);
+  font-size: 28px;
+  transition: transform 0.15s;
 }
 
-#level-buttons svg {
+#level-buttons img {
   display: block;
-  width: 36px;
+  width: 100%;
 }
 
 #ui #level-buttons button:disabled {
-  opacity: 0.35;
+  opacity: 0.5;
   cursor: default;
+}
+
+#ui #title-bottom {
+  flex-direction: row;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: stretch;
+  width: 100%;
+  font-size: 17px;
+}
+
+.key-list {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 20px;
+}
+
+#ui .key-list, #ui #about {
+  padding: 12px 22px;
+}
+
+#ui #about .title-links {
+  margin: 2px 0 0;
+  justify-content: flex-start;
+}
+
+.loading #title-bottom, .loading #tagline {
+  visibility: hidden;
+}
+
+@media (max-width: 900px) {
+  #ui #title-bottom { justify-content: center; text-align: center; }
+  .key-list { justify-content: center; }
+  #ui #about .title-links { justify-content: center; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #title-top .patches span { animation: none; }
 }
 
 /* ---------- The problem card ---------- */
@@ -438,8 +567,9 @@ button {
   margin: -10px 0 0;
 }
 
-#ui .panel .link-button {
+#ui .link-button {
   min-width: 0;
+  background: none;
   padding: 0 4px;
   border: none;
   font-size: 18px;
@@ -467,7 +597,7 @@ button {
 /* ---------- The ending ---------- */
 
 /* No veil over the films. */
-#ui .screen[data-screen="ending"] {
+#ui .screen[data-screen="film"] {
   overflow: hidden;
   background: none;
 }

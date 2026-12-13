@@ -193,6 +193,16 @@ export function createStage(canvas, { ortho = false } = {}) {
     render() {
       renderer.render(scene, camera);
     },
+    // Which point of the room (at z = 0) is under this point of the page.
+    roomPoint(pageX, pageY) {
+      const point = new THREE.Vector3((pageX / window.innerWidth) * 2 - 1, 1 - (pageY / window.innerHeight) * 2, 0.5).unproject(camera);
+      if (ortho) return { x: point.x, y: point.y };
+      const along = camera.position.z / (camera.position.z - point.z);
+      return {
+        x: THREE.MathUtils.lerp(camera.position.x, point.x, along),
+        y: THREE.MathUtils.lerp(camera.position.y, point.y, along),
+      };
+    },
     // Draws a little scene of its own (see portrait.js) onto a square canvas on the page. It borrows
     // a corner of the game's picture for a moment, so call it before render(), which paints over it.
     drawPortrait(portrait, target) {

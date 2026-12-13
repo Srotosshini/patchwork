@@ -212,6 +212,45 @@ export function createParticles() {
   };
 }
 
+// Little "z"s floating up from someone who's asleep.
+let zTexture = null;
+
+export function createDreams() {
+  if (!zTexture) {
+    const canvas = document.createElement('canvas');
+    canvas.width = canvas.height = 64;
+    const context = canvas.getContext('2d');
+    context.font = '64px "Patrick Hand", cursive';
+    context.textAlign = 'center';
+    context.lineJoin = 'round';
+    context.lineWidth = 10;
+    context.strokeStyle = '#6f86a0';
+    context.strokeText('z', 32, 46);
+    context.fillStyle = '#fffaf0';
+    context.fillText('z', 32, 46);
+    zTexture = new THREE.CanvasTexture(canvas);
+    zTexture.colorSpace = THREE.SRGBColorSpace;
+  }
+  const root = new THREE.Group();
+  for (let i = 0; i < 3; i++) {
+    root.add(new THREE.Sprite(new THREE.SpriteMaterial({
+      map: zTexture, transparent: true, depthWrite: false, fog: false, toneMapped: false,
+    })));
+  }
+  return {
+    root,
+    // (x, y) is the tile of whoever is dreaming.
+    update(now, x, y) {
+      root.children.forEach((z, i) => {
+        const t = (now / 3600 + i / 3) % 1;
+        z.position.set(x + 0.4 + 0.35 * t + 0.07 * Math.sin(t * 9), y + 0.45 + 0.85 * t, 0.7);
+        z.scale.setScalar(0.16 + 0.22 * t);
+        z.material.opacity = 0.9 * Math.sin(Math.PI * t);
+      });
+    },
+  };
+}
+
 // Up to 40 slow dust motes drifting inside a box (the window light). They stay behind the level,
 // so they never cover the Worm.
 export function createDustMotes({ minX, maxX, minY, maxY, minZ, maxZ }, count = 36) {

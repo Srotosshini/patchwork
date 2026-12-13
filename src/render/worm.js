@@ -48,6 +48,17 @@ export function createWorm(assets) {
     setStretch(index, amount) {
       stretch[index] = amount;
     },
+    // For the films: puts the Worm on the ground with its head at headX, crawling like a
+    // caterpillar, with humps running along its body. bend: 0 lies flat, 1 is the full hump.
+    // upAt(x, i) can lift each part higher, for a jump.
+    crawl(headX, y, bend, upAt = () => 0) {
+      parts.forEach((part, i) => {
+        const hump = bend * Math.max(Math.sin(headX * 2.6 + i * 1.5), 0);
+        const x = headX - i * (1 - 0.06 * bend);
+        part.holder.position.set(x, y + 0.24 * hump + upAt(x, i), 0);
+        stretch[i] = hump;
+      });
+    },
     land() {
       landAge = 0;
     },
