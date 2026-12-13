@@ -95,7 +95,7 @@ async function loadOne(name, settings, loader, available) {
   return asset;
 }
 
-// Makes a model fit the game. AI-made models can be any size, off-centre, turned the wrong way
+// Makes a model fit the game. Models can be any size, off-centre, turned the wrong way
 // and very shiny, so nothing about them is trusted.
 // Returns a group whose origin is the centre of the tile the model stands on.
 export function normalizeModel(model, settings) {

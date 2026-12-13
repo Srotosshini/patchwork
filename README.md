@@ -50,7 +50,7 @@ localStorage.removeItem('patchwork-progress')
 3. Too dark or facing the wrong way? Change `brighten`, `rotY`, `scaleMul` or `offset` in the config
 
 If a model is missing the game uses a placeholder shape (n shows a 404 in the console, that's fine).
-Keep the files small, like a few MB, or it loads slow. The model prompts are in `reference/model_prompts.md`.
+Keep the files small, like a few MB, or it loads slow.
 
 The back wall is just a picture, `backdrop/wall.png`.
 
@@ -90,7 +90,7 @@ npm run solve
 - `src/ui/`: cards n buttons
 - `src/music.js` n `src/sound.js`: music n sounds, all made with code so there are no sound files
 - `models/`, `textures/`, `backdrop/`, `icons/`: the art
-- `reference/`: concept art, model prompts n recording guide
+- `reference/`: concept art n recording guide
 
 ## Stuff I used
 
