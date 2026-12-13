@@ -6,6 +6,8 @@ friend, and at the end the friends stack up so the Worm can climb out of the win
 
 This is **Game 2 for the CGDD F26 class**, made by Maliha Nahiyan Srotosshini.
 
+**Play it here: <https://srotosshini.github.io/patchwork/>**
+
 It is plain HTML, CSS and JavaScript. There is nothing to install or build, and it works offline.
 
 ## Run it on your computer
@@ -63,18 +65,10 @@ To start fresh, open the browser console (`F12`), paste this and press Enter, th
 localStorage.removeItem('patchwork-progress')
 ```
 
-## Put it online with GitHub Pages
+## The online version
 
-The code is at <https://github.com/Srotosshini/patchwork>. GitHub Pages can make it playable at
-`https://srotosshini.github.io/patchwork/`:
-
-1. On the repository's GitHub page, open **Settings**, then **Pages** in the left menu.
-2. Under **Build and deployment**, set **Source** to **Deploy from a branch**. Under
-   **Branch**, pick **main** and **/ (root)**, then click **Save**.
-3. Wait a minute or two. Refresh the Pages settings: at the top it says
-   **Your site is live at** with the address. Open it and play.
-
-After that, every `git push` updates the online game within a couple of minutes. The empty
+GitHub Pages serves the game from the `main` branch of <https://github.com/Srotosshini/patchwork>.
+Every `git push` updates the online game within a couple of minutes. The empty
 `.nojekyll` file tells GitHub to serve the files exactly as they are.
 
 On the online game, the browser console (`F12`) shows a red "404" line for each model that isn't
