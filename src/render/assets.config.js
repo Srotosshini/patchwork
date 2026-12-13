@@ -29,7 +29,7 @@ export const ASSETS = {
   worm_body2: { fit: [0.9, 0.9, 0.9], anchor: 'center', scaleMul: 1.18, offset: [0, -0.03, -0.05], brighten: 1.3, bumps: 0.4, placeholder: createWormBody }, // the tail
   crate: { fit: [0.94, 0.94, 0.94], anchor: 'bottom', placeholder: createCrate },
   thorns: { fit: [1, 0.6, 0.8], anchor: 'bottom', stretch: 'x', placeholder: createThorns },
-  creation_spot: { fit: [1.2, 1.5, 0.6], anchor: 'bottom', placeholder: createCreationSpot },
+  creation_spot: { fit: [1.2, 1.5, 0.6], anchor: 'bottom', brighten: 1.3, bumps: 0.6, placeholder: createCreationSpot },
   platform_block: { fit: [1, 1, 1], anchor: 'center', stretch: 'all', brighten: 2.5, tint: '#e3ecff', mustBeCube: true, placeholder: createGround },
 
   // Background props. They sit behind the level (backdrop.js says where), never on the grid.
@@ -42,9 +42,16 @@ export const ASSETS = {
 
 // Two models per friend: the lifeless craft object (also the carried item) and the awake friend.
 for (const friend of FRIENDS) {
-  ASSETS[`friend_${friend}_object`] = { fit: [0.9, 0.9, 0.9], anchor: 'bottom', placeholder: () => createFriend(friend) };
-  ASSETS[`friend_${friend}_alive`] = { fit: [0.9, 0.9, 0.9], anchor: 'bottom', placeholder: () => createFriend(friend, true) };
+  ASSETS[`friend_${friend}_object`] = { fit: [0.9, 0.9, 0.9], anchor: 'bottom', brighten: 1.35, placeholder: () => createFriend(friend) };
+  ASSETS[`friend_${friend}_alive`] = { fit: [0.9, 0.9, 0.9], anchor: 'bottom', brighten: 1.35, placeholder: () => createFriend(friend, true) };
 }
+
+ASSETS.friend_button_object.rotY = -90; // this one was made facing sideways
+
+// The awake friends are grown to one whole tile tall, so there are no gaps in the ending's tower.
+for (const friend of FRIENDS) ASSETS[`friend_${friend}_alive`].scaleMul = 1.12;
+ASSETS.friend_ribbon_alive.scaleMul = 1.24; // these two are wider than they are tall
+ASSETS.friend_bead_alive.scaleMul = 1.18;
 
 // Settings an asset doesn't mention get these values.
 export const DEFAULTS = {

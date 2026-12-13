@@ -62,11 +62,11 @@ export function createLevelView(level, assets, sound = { play() {} }, camera = {
     }
   }
 
-  // The Creation Spot, with a warm glow and a little light of its own.
+  // The Creation Spot, with a soft blue glow and a little light of its own.
   objects.push(addAt(assets.create('creation_spot'), level.goal));
-  const spotGlow = addAt(createGlow('#ffcf7a', 2.4, 0.5), { x: level.goal.x, y: level.goal.y + 0.4 });
+  const spotGlow = addAt(createGlow('#bfe6ff', 2.6, 0.5), { x: level.goal.x, y: level.goal.y + 0.4 });
   spotGlow.position.z = -0.45;
-  const spotLight = new THREE.PointLight('#ffc874', 1.5, 4, 1.5);
+  const spotLight = new THREE.PointLight('#cfe9ff', 1.5, 4, 1.5);
   spotLight.position.set(level.goal.x, level.goal.y + 0.4, 1.6);
   root.add(spotLight);
 
@@ -276,7 +276,8 @@ export function createLevelView(level, assets, sound = { play() {} }, camera = {
   function updateAwakening(ms) {
     awakeAge += ms;
     const head = worm.holders[0].position;
-    const seat = new THREE.Vector3(head.x, head.y + 1, 0); // standing on top of the head
+    const seat = new THREE.Vector3(head.x, head.y + 1.02, 0.95); // on top of the head, but in front of its
+    // antennae and of any low ceiling, so the new friend's face can always be seen
 
     if (awakeAge < AWAKE.squash) {
       const grow = easeOut(Math.min(awakeAge / AWAKE.grow, 1));

@@ -39,21 +39,21 @@ matching `reference/concept.png`. Keep it when you change a prompt.
 - [x] `platform_block.glb`
 - [ ] `crate.glb`
 - [ ] `thorns.glb`
-- [ ] `creation_spot.glb`
+- [x] `creation_spot.glb`
 
 **2. The six friends** (two each: the lifeless object, and the same thing awake)
-- [ ] `friend_button_object.glb`
-- [ ] `friend_button_alive.glb`
-- [ ] `friend_spool_object.glb`
-- [ ] `friend_spool_alive.glb`
-- [ ] `friend_ribbon_object.glb`
-- [ ] `friend_ribbon_alive.glb`
-- [ ] `friend_safetypin_object.glb`
-- [ ] `friend_safetypin_alive.glb`
-- [ ] `friend_bead_object.glb`
-- [ ] `friend_bead_alive.glb`
-- [ ] `friend_thimble_object.glb`
-- [ ] `friend_thimble_alive.glb`
+- [x] `friend_button_object.glb`
+- [x] `friend_button_alive.glb`
+- [x] `friend_spool_object.glb`
+- [x] `friend_spool_alive.glb`
+- [x] `friend_ribbon_object.glb` (a stand-in made from the awake ribbon; replace it if you make a separate one)
+- [x] `friend_ribbon_alive.glb`
+- [x] `friend_safetypin_object.glb`
+- [x] `friend_safetypin_alive.glb`
+- [x] `friend_bead_object.glb`
+- [x] `friend_bead_alive.glb`
+- [x] `friend_thimble_object.glb`
+- [x] `friend_thimble_alive.glb`
 
 **3. Background props** (optional, make these last)
 - [ ] `decor_plant.glb`

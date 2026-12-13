@@ -50,10 +50,10 @@ const FRIEND_ICONS = {
     </svg>`,
   bead: `
     <svg viewBox="0 0 100 100" role="img" aria-label="Bead friend">
-      <path d="M24 18 Q8 50 24 82 L76 82 Q92 50 76 18 Z" fill="#e3b448"/>
-      <ellipse cx="50" cy="18" rx="26" ry="7" fill="#efc965"/>
-      <ellipse cx="50" cy="18" rx="9" ry="3" fill="#a87a24"/>
-      <g stroke="#c99a35" stroke-width="2.5" fill="none">
+      <path d="M24 18 Q8 50 24 82 L76 82 Q92 50 76 18 Z" fill="#5fae6b"/>
+      <ellipse cx="50" cy="18" rx="26" ry="7" fill="#86c88d"/>
+      <ellipse cx="50" cy="18" rx="9" ry="3" fill="#2f6b41"/>
+      <g stroke="#4b9458" stroke-width="2.5" fill="none">
         <path d="M18 34 Q50 40 82 34"/><path d="M18 68 Q50 74 82 68"/>
       </g>
       <circle cx="40" cy="48" r="5" fill="#2e2433"/><circle cx="60" cy="48" r="5" fill="#2e2433"/>
