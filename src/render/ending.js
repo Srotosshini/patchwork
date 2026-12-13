@@ -6,11 +6,11 @@
 
 import * as THREE from 'three';
 import { FRIENDS } from './assets.config.js';
+import { createGround } from './ground.js';
 import { createWorm } from './worm.js';
 import { createGlow, createParticles } from './effects.js';
 import { makeMover, setOpacity, landingSpring, easeInOut } from './movers.js';
 
-const MOSS = '#7f9a5c';
 const STACK_X = 6;               // the friends stack up in this column, from y = 1
 const TOP = FRIENDS.length + 1;  // the Worm stands here, on top of the stack
 
@@ -60,20 +60,7 @@ export function createEnding(assets, sound) {
   root.add(particles.root);
 
   // A long floor, wide enough that its ends are never in sight.
-  for (let x = -12; x <= 22; x++) {
-    for (const y of [-1, 0]) {
-      const block = assets.create('platform_block');
-      block.position.set(x, y, 0);
-      root.add(block);
-    }
-    const moss = new THREE.Mesh(
-      new THREE.BoxGeometry(1.02, 0.1, 1.02),
-      new THREE.MeshStandardMaterial({ color: MOSS, roughness: 1 }),
-    );
-    moss.position.set(x, 0.48, 0);
-    moss.receiveShadow = true;
-    root.add(moss);
-  }
+  root.add(createGround({ minX: -12, maxX: 22, minY: -1, maxY: 0, isSolid: (x, y) => x >= -12 && x <= 22 && y <= 0 }, assets));
 
   // The friends, bottom to top in the order they woke up. Hidden until they hop in.
   const friends = FRIENDS.map((name, i) => {

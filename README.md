@@ -91,7 +91,8 @@ won't take files over 100 MB, and big files make the game slow to load online.
 
 Save a picture as `backdrop/wall.png` and it replaces the painted wall behind the room. Keep it soft
 and not too busy, so the level stays easy to read. Without it, a warm painted gradient is drawn
-instead.
+instead. If the new wall has different colours, change `HAZE_COLOR` in `src/render/scene.js` to match,
+so the things far back blend into it.
 
 ## Add a level
 
@@ -143,7 +144,9 @@ in `src/game/state.js`. None of them use any graphics.
 - `src/app.js`: the screens and the main loop
 - `src/game/`: the rules, levels, undo and restart (no graphics)
 - `src/render/`: everything 3D: the stage, models, the level, the Worm, the backdrop and the ending
+  (`ground.js` builds the wooden beams, `foliage.js` grows the ivy)
 - `src/ui/`: the cards and panels, and their look
+- `textures/`: the wood for the beams and panels, cut from the `platform_block` model
 - `src/sound.js`: the soft sounds, made by the browser (there are no sound files)
 - `src/music.js`: the background music, also made by the browser
 - `src/problem.js`: the "Oh no!" card shown when the game can't carry on

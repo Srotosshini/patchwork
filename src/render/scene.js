@@ -13,7 +13,7 @@ const ORTHO_DISTANCE = 50;
 
 const WALL_Z = -8;        // the back wall, behind all the decor (which sits at z = -2 to -6)
 const WALL_FILE = 'wall.png';
-const HAZE_COLOR = '#c4b08b'; // far things fade towards this, so the decor stays soft
+const HAZE_COLOR = '#a9bcc4'; // far things fade towards this, so the decor stays soft
 
 // The camera drifts a little towards the Worm and sways slowly. Because it keeps looking at the
 // middle of the level, the level hardly moves but the decor behind it shifts: that's the parallax.
@@ -28,8 +28,8 @@ const SUN_DIRECTION = new THREE.Vector3(0.55, 0.75, 0.38).normalize();
 export function createStage(canvas, { ortho = false } = {}) {
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: true });
   renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
-  renderer.toneMapping = THREE.ACESFilmicToneMapping;
-  renderer.toneMappingExposure = 1.05;
+  renderer.toneMapping = THREE.NeutralToneMapping; // keeps the models' painted colours as they were made
+  renderer.toneMappingExposure = 1;
   renderer.outputColorSpace = THREE.SRGBColorSpace;
   renderer.shadowMap.enabled = true;
   renderer.shadowMap.type = THREE.PCFShadowMap; // soft edges come from shadow.radius below
@@ -38,9 +38,10 @@ export function createStage(canvas, { ortho = false } = {}) {
   scene.background = new THREE.Color(HAZE_COLOR);
   scene.fog = new THREE.Fog(HAZE_COLOR, 50, 60); // set properly in fitCamera
 
-  // A soft fill from everywhere (warm from above, brown from below), and the warm sun.
-  scene.add(new THREE.HemisphereLight('#fff0d4', '#8f7a5e', 1.7));
-  const sun = new THREE.DirectionalLight('#ffd9a3', 2.6);
+  // The room is a soft, dusty blue. A gentle cream sun comes from the window, so the tops and
+  // right-hand sides of things light up warm against the cool shadows.
+  scene.add(new THREE.HemisphereLight('#dbe8ff', '#66708a', 2));
+  const sun = new THREE.DirectionalLight('#ffe6c2', 2.8);
   sun.castShadow = true;
   sun.shadow.mapSize.set(2048, 2048);
   sun.shadow.radius = 4;
@@ -48,7 +49,7 @@ export function createStage(canvas, { ortho = false } = {}) {
   sun.shadow.normalBias = 0.02;
   scene.add(sun, sun.target);
   // A faint cool light from the front left, so the Worm's face never sits in shadow.
-  const fill = new THREE.DirectionalLight('#dfe6ff', 0.45);
+  const fill = new THREE.DirectionalLight('#f4f3ff', 1.1);
   fill.position.set(-4, 2, 10);
   scene.add(fill);
 
@@ -194,7 +195,7 @@ export function createStage(canvas, { ortho = false } = {}) {
   };
 }
 
-// The back wall: a painted-looking warm plaster gradient until backdrop/wall.png exists.
+// The back wall: a painted-looking blue plaster gradient until backdrop/wall.png exists.
 function createWall() {
   const texture = new THREE.CanvasTexture(paintWall());
   texture.colorSpace = THREE.SRGBColorSpace;
@@ -223,7 +224,7 @@ async function loadWallPicture(wall, refit) {
   }
 }
 
-// Draws soft warm plaster: lighter towards the window at the upper right, darker at the edges,
+// Draws soft blue plaster: lighter towards the window at the upper right, darker at the edges,
 // with faint blotches like old paint. The same "random" blotches every time.
 function paintWall() {
   const width = 1024;
@@ -234,9 +235,9 @@ function paintWall() {
   const context = canvas.getContext('2d');
 
   const base = context.createLinearGradient(0, 0, 0, height);
-  base.addColorStop(0, '#c9bc9b');
-  base.addColorStop(0.65, '#bfac89');
-  base.addColorStop(1, '#a48d68');
+  base.addColorStop(0, '#97a8b4');
+  base.addColorStop(0.6, '#8b9ca9');
+  base.addColorStop(1, '#6f8092');
   context.fillStyle = base;
   context.fillRect(0, 0, width, height);
 
@@ -250,25 +251,25 @@ function paintWall() {
     const y = random() * height;
     const r = 20 + random() * 90;
     const blotch = context.createRadialGradient(x, y, 0, x, y, r);
-    const tone = random() < 0.5 ? '255,248,230' : '140,118,88';
+    const tone = random() < 0.5 ? '232,242,250' : '84,104,128';
     blotch.addColorStop(0, `rgba(${tone},0.07)`);
     blotch.addColorStop(1, `rgba(${tone},0)`);
     context.fillStyle = blotch;
     context.fillRect(x - r, y - r, r * 2, r * 2);
   }
 
-  // Warm light from the window side.
+  // Pale light from the window side.
   const light = context.createRadialGradient(width * 0.85, height * 0.15, 0, width * 0.85, height * 0.15, width * 0.65);
-  light.addColorStop(0, 'rgba(255,236,190,0.75)');
-  light.addColorStop(0.4, 'rgba(255,228,170,0.25)');
-  light.addColorStop(1, 'rgba(255,228,170,0)');
+  light.addColorStop(0, 'rgba(255,245,222,0.85)');
+  light.addColorStop(0.35, 'rgba(236,236,228,0.36)');
+  light.addColorStop(1, 'rgba(210,226,238,0)');
   context.fillStyle = light;
   context.fillRect(0, 0, width, height);
 
   // Darker towards the edges.
   const shade = context.createRadialGradient(width / 2, height / 2, height * 0.3, width / 2, height / 2, width * 0.7);
-  shade.addColorStop(0, 'rgba(70,52,34,0)');
-  shade.addColorStop(1, 'rgba(70,52,34,0.35)');
+  shade.addColorStop(0, 'rgba(34,48,74,0)');
+  shade.addColorStop(1, 'rgba(34,48,74,0.42)');
   context.fillStyle = shade;
   context.fillRect(0, 0, width, height);
   return canvas;

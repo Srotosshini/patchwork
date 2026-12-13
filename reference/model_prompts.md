@@ -63,7 +63,7 @@ matching `reference/concept.png`. Keep it when you change a prompt.
 - [ ] `decor_frame.glb`
 
 **4. The back wall** (optional)
-- [ ] `backdrop/wall.png`
+- [x] `backdrop/wall.png`
 
 ---
 

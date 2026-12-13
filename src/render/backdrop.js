@@ -4,9 +4,11 @@
 // lower in contrast than the gameplay objects. Nothing here is ever on the grid.
 
 import * as THREE from 'three';
-import { createDustMotes } from './effects.js';
+import { createDustMotes, createGlow } from './effects.js';
+import { Foliage, createRandom } from './foliage.js';
 
-const WOOD = '#8b6b4e';
+const WOOD = '#a37c58';
+const IVY = ['#5d8468', '#6f9677', '#4d7360', '#86a885'];
 const SHAFT_Z = -1.2; // the light shaft: behind the level, in front of the props
 
 // Where each prop goes, measured from the level's edges (left, right, bottom, top).
@@ -62,7 +64,12 @@ export function createBackdrop(level, assets, { windowCentre: windowAt } = {}) {
     }
   });
 
-  // Warm light falling from the window down to the left.
+  // A big soft bloom, as if the sun were pouring in.
+  const bloom = createGlow('#e6e6dc', 14, 0.2);
+  bloom.position.set(windowCentre.x, windowCentre.y, windowCentre.z + 0.6);
+  root.add(bloom, growIvy(level, windowCentre));
+
+  // Pale light falling from the window down to the left.
   const shaft = createLightShaft(windowCentre);
   root.add(shaft);
 
@@ -96,7 +103,7 @@ function createWindow(centre) {
   const paneHeight = 6;
   const glass = new THREE.Mesh(
     new THREE.PlaneGeometry(paneWidth, paneHeight),
-    new THREE.MeshBasicMaterial({ color: '#fff1c9', fog: false, toneMapped: false }),
+    new THREE.MeshBasicMaterial({ map: paintGarden(), fog: false, toneMapped: false }),
   );
   win.add(glass);
   // Frame and bars.
@@ -110,6 +117,58 @@ function createWindow(centre) {
   );
   for (const y of [-1.5, 0.5, 2.2]) win.add(box(paneWidth, 0.1, 0.15, WOOD, 0, y, 0.08));
   return win;
+}
+
+// The plants that are taking over the room: along the ceiling, down the beams, round the window.
+// Thickest in the corners, and only at the top, so the middle stays calm behind the level.
+function growIvy({ width, height }, windowCentre) {
+  const top = height - 0.5;
+  const ivy = new Foliage(createRandom(width * 13 + height), IVY);
+  const { random } = ivy;
+  for (let x = -5; x < width + 5; x += 0.42) {
+    const corner = Math.min(Math.abs(x - width / 2) / (width / 2), 1.2); // 0 in the middle, 1 at the sides
+    if (random() > 0.45 + 0.55 * corner) continue; // gaps, more of them towards the middle
+    const length = random() ** 2 * (1.2 + 3 * corner ** 3);
+    ivy.strand(x + random() * 0.3, top + 0.9 + random() * 0.5, -5.2 + random() * 0.6, length + 0.8, 0.34 + random() * 0.16);
+  }
+  for (const x of [1, width * 0.43]) {
+    for (let i = 0; i < 3; i++) ivy.strand(x + (i - 1) * 0.28, top + 0.4 - random(), -5.5, 1.5 + random() * 3.5, 0.36);
+  }
+  for (const side of [-1, 1]) {
+    for (let i = 0; i < 4; i++) {
+      ivy.strand(windowCentre.x + side * (2.2 + random() * 0.5), windowCentre.y + 3.3, windowCentre.z + 0.5 + random() * 0.3, 2 + random() * 4, 0.42);
+    }
+  }
+  return ivy.build();
+}
+
+// The view outside: sunny leaves, out of focus.
+function paintGarden() {
+  const canvas = document.createElement('canvas');
+  canvas.width = 220;
+  canvas.height = 300;
+  const context = canvas.getContext('2d');
+  const sky = context.createLinearGradient(220, 0, 0, 300);
+  sky.addColorStop(0, '#fff6dc');
+  sky.addColorStop(0.5, '#d3e5ea');
+  sky.addColorStop(1, '#9fc0c8');
+  context.fillStyle = sky;
+  context.fillRect(0, 0, 220, 300);
+  const random = createRandom(5);
+  for (let i = 0; i < 70; i++) {
+    const x = random() * 220;
+    const y = 300 - random() ** 1.5 * 300; // more of them lower down
+    const r = 14 + random() * 30;
+    const blob = context.createRadialGradient(x, y, 0, x, y, r);
+    const tone = random() < 0.6 ? '112,154,128' : '255,248,222';
+    blob.addColorStop(0, `rgba(${tone},0.42)`);
+    blob.addColorStop(1, `rgba(${tone},0)`);
+    context.fillStyle = blob;
+    context.fillRect(x - r, y - r, r * 2, r * 2);
+  }
+  const texture = new THREE.CanvasTexture(canvas);
+  texture.colorSpace = THREE.SRGBColorSpace;
+  return texture;
 }
 
 // A few long see-through beams that only add light. Brightest at the window, fading out.
@@ -137,12 +196,12 @@ function createLightShaft(from) {
   const shaft = new THREE.Group();
   const towardsWindow = new THREE.Vector2(0.55, 0.85).normalize();
   const length = 18;
-  [[3.2, 0, 0.16], [1.6, -1.1, 0.12], [2.2, 1.3, 0.1]].forEach(([beamWidth, sideways, opacity]) => {
+  [[4.2, 0, 0.17], [1.4, -1.3, 0.13], [2, 1.9, 0.12]].forEach(([beamWidth, sideways, opacity]) => {
     const beam = new THREE.Mesh(
       new THREE.PlaneGeometry(beamWidth, length),
       new THREE.MeshBasicMaterial({
         map: texture,
-        color: '#ffd896',
+        color: '#eef3f2',
         opacity,
         transparent: true,
         depthWrite: false,

@@ -6,6 +6,7 @@
 
 import * as THREE from 'three';
 import { tileAt } from '../game/rules.js';
+import { createGround } from './ground.js';
 import { createWorm } from './worm.js';
 import { createGlow, createParticles } from './effects.js';
 import { makeMover, ownMaterials, setOpacity, landingSpring, easeOut, easeInOut } from './movers.js';
@@ -22,7 +23,6 @@ const PICKUP_MS = 320;
 // The awakening, in ms from its start.
 const AWAKE = { grow: 300, squash: 480, land: 1000, end: 1350 };
 
-const MOSS = '#7f9a5c';
 
 // "assets" comes from loadAssets() in assets.js, and "sound" (with play(name)) from sound.js.
 // "camera" shakes and zooms for big moments (the stage from scene.js does that).
@@ -38,23 +38,17 @@ export function createLevelView(level, assets, sound = { play() {} }, camera = {
     return object;
   };
 
-  // Things that never move. Ground with open air above gets a soft moss top, so the surfaces
-  // you can walk on read clearly.
+  // Things that never move: the ground, then the thorns.
+  root.add(createGround({
+    minX: 0, maxX: level.width - 1, minY: 0, maxY: level.height - 1,
+    isSolid: (x, y) => tileAt(level, x, y) === '#',
+    isBare: (x, y) => tileAt(level, x, y) === '^',
+    seed: level.width * 31 + level.height,
+  }, assets));
   const thorns = [];
   for (let y = 0; y < level.height; y++) {
     for (let x = 0; x < level.width; x++) {
       const tile = tileAt(level, x, y);
-      if (tile === '#') {
-        objects.push(addAt(assets.create('platform_block'), { x, y }));
-        if (y === level.height - 1 || tileAt(level, x, y + 1) !== '#') {
-          const moss = new THREE.Mesh(
-            new THREE.BoxGeometry(1.02, 0.1, 1.02),
-            new THREE.MeshStandardMaterial({ color: MOSS, roughness: 1 }),
-          );
-          moss.receiveShadow = true;
-          addAt(moss, { x, y: y + 0.48 });
-        }
-      }
       if (tile === '^') {
         // Swaying from its base, not its middle.
         const model = assets.create('thorns');
