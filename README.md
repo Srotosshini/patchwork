@@ -121,6 +121,14 @@ A brand-new level also needs a new friend. That means adding the name to `FRIEND
 `friend_<name>_alive.glb`). Until the models exist, a placeholder shape is used. The ending
 stacks every friend in `FRIENDS`, so it grows by itself.
 
+## The ending
+
+After the last level two short films play: the friends stack up and the Worm climbs out of the
+window (`src/render/ending.js`), then everyone meets outside (`src/render/meadow.js`), with The End,
+the thank you and the credits. The story lines are the `CAPTIONS` at the top of those two files, and
+the words of The End are in `index.html`. `Esc` or the Skip button jumps to the end. Once every level
+is done, the title has a **Watch the ending** link.
+
 ## Test the rules
 
 You need [Node.js](https://nodejs.org), but nothing has to be installed with it:
@@ -144,7 +152,8 @@ in `src/game/state.js`. None of them use any graphics.
 - `src/app.js`: the screens and the main loop
 - `src/game/`: the rules, levels, undo and restart (no graphics)
 - `src/render/`: everything 3D: the stage, models, the level, the Worm, the backdrop and the ending
-  (`ground.js` builds the wooden beams, `foliage.js` grows the ivy)
+  (`ground.js` builds the wooden beams, `foliage.js` grows the ivy, `meadow.js` is the end scene
+  outdoors and `quilt.js` paints its patchwork)
 - `src/ui/`: the cards and panels, and their look
 - `textures/`: the wood for the beams and panels, cut from the `platform_block` model
 - `src/sound.js`: the soft sounds, made by the browser (there are no sound files)

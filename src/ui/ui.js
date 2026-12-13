@@ -112,7 +112,10 @@ export function createUI(actions) {
     // Shows one screen: 'title', 'playing', 'paused', 'gameover', 'complete', 'ending' or 'credits'.
     showScreen(name) {
       hud.hidden = name === 'title' || name === 'ending' || name === 'credits';
-      find('ending-card').hidden = true; // the ending's card waits until the film is over
+      // The ending starts with just its film: The End waits until it's over.
+      find('the-end').hidden = true;
+      find('skip-button').hidden = false;
+      find('caption').textContent = '';
       hud.inert = name !== 'playing'; // no clicking what's behind a panel
       for (const screen of screens) screen.hidden = screen.dataset.screen !== name;
       // Ready for Enter, so the whole game can be played from the keyboard.
@@ -137,6 +140,7 @@ export function createUI(actions) {
       playButton.classList.toggle('main-button', continueButton.hidden);
       playButton.textContent = hasProgress ? 'Play from the start' : 'Play';
       find('level-select').hidden = !hasProgress;
+      find('watch-ending-button').hidden = !hasProgress || continueAt !== null;
       find('level-buttons').innerHTML = friends.map((friend, i) => {
         const isOpen = i === 0 || done.includes(i - 1);
         const label = done.includes(i) ? FRIEND_ICONS[friend] : i + 1;
@@ -181,6 +185,7 @@ export function createUI(actions) {
     },
 
     fadeIn() {
+      find('curtain').classList.remove('wash');
       replay(find('curtain'), 'blink');
     },
 
@@ -190,11 +195,32 @@ export function createUI(actions) {
       find('replay-button').hidden = !isLastLevel;
     },
 
-    // The card at the very end, with every friend on it.
-    showEndingCard(friends) {
-      find('ending-friends').innerHTML = icons(friends);
-      find('ending-card').hidden = false;
-      find('ending-card').querySelector('.main-button').focus();
+    // The story under the ending films. Each new line fades in.
+    setCaption(text) {
+      if (find('caption').textContent === text) return;
+      find('caption').textContent = text;
+      replay(find('caption'), 'show');
+    },
+
+    // Light fills the screen, then clears again.
+    washWithLight() {
+      this.setCaption('');
+      find('curtain').classList.remove('blink');
+      replay(find('curtain'), 'wash');
+    },
+
+    // Outside there are no dark corners.
+    setOutdoors(outdoors) {
+      find('vignette').hidden = outdoors;
+    },
+
+    // The End, the thank you and the credits, one after another (styles.css has the timing).
+    showTheEnd() {
+      if (!find('the-end').hidden) return;
+      this.setCaption('');
+      find('skip-button').hidden = true;
+      find('the-end').hidden = false;
+      find('the-end').querySelector('.main-button').focus({ preventScroll: true });
     },
   };
 }

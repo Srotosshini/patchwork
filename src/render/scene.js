@@ -62,7 +62,7 @@ export function createStage(canvas, { ortho = false } = {}) {
 
   let levelWidth = 1;
   let levelHeight = 1;
-  let view = null;                    // { x, y, halfHeight }: the ending's own framing, or null
+  let view = null;                    // the ending's own framing (see setView), or null
   const base = new THREE.Vector3();   // where the camera sits with no drift
   const centre = new THREE.Vector3(); // the middle of the level, which it always looks at
   const drift = new THREE.Vector2();
@@ -90,7 +90,7 @@ export function createStage(canvas, { ortho = false } = {}) {
     const aspect = width / height;
 
     // Half the height we must show. A narrow window is limited by the level's width instead.
-    const halfHeight = view ? view.halfHeight : Math.max(
+    const halfHeight = view ? Math.max(view.halfHeight, (view.halfWidth ?? 0) / aspect) : Math.max(
       levelHeight / 2 + MARGIN,
       (levelWidth / 2 + MARGIN) / aspect,
     );
@@ -151,7 +151,8 @@ export function createStage(canvas, { ortho = false } = {}) {
       levelHeight = height;
       fitCamera();
     },
-    // newView: { x, y, halfHeight } to look there (the ending pans with it every frame),
+    // newView: { x, y, halfHeight } to look there (the ending pans with it every frame), and
+    // halfWidth too if that much must fit across,
     // or null to fit the level again.
     setView(newView) {
       view = newView;

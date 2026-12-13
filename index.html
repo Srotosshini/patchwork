@@ -54,7 +54,7 @@
 
     <!-- One of these at a time. The name in data-screen matches the screen in src/app.js. -->
     <section class="screen" data-screen="title">
-      <h1 aria-label="Patchwork">
+      <h1 class="patches" aria-label="Patchwork">
         <span>P</span><span>A</span><span>T</span><span>C</span><span>H</span><span>W</span><span>O</span><span>R</span><span>K</span>
       </h1>
       <div class="card panel">
@@ -76,6 +76,7 @@
         <p class="title-links">
           <button class="link-button music-button" data-action="music">Music: on</button>
           <button class="link-button" data-action="credits">Credits</button>
+          <button id="watch-ending-button" class="link-button" data-action="watchEnding" hidden>Watch the ending</button>
         </p>
       </div>
     </section>
@@ -120,20 +121,23 @@
       </div>
     </section>
 
-    <!-- The ending plays first; the card shows when it's over. -->
+    <!-- The two ending films, with the story underneath. The End shows when they're over. -->
     <section class="screen" data-screen="ending" hidden>
-      <div id="ending-card" class="card panel" hidden>
-        <h2>The Worm is free!</h2>
-        <p>Six friends, one tall stack, and a whole sunny world outside.</p>
-        <ul id="ending-friends" aria-label="Your friends"></ul>
+      <div id="the-end" hidden>
+        <h2 class="patches" aria-label="The End">
+          <span>T</span><span>H</span><span>E</span><i></i><span>E</span><span>N</span><span>D</span>
+        </h2>
+        <p id="thanks">Thank you for playing!</p>
         <dl class="credits">
-          <dt>Game design, levels and 3D models</dt><dd>Maliha Nahiyan Srotosshini</dd>
-          <dt>Made for</dt><dd>CGDD F26</dd>
-          <dt>Built with</dt><dd>Three.js</dd>
-          <dt>Font</dt><dd>Patrick Hand by Patrick Wagesreiter</dd>
+          <div><dt>Game design, levels and 3D models</dt><dd>Maliha Nahiyan Srotosshini</dd></div>
+          <div><dt>Made for</dt><dd>CGDD F26</dd></div>
+          <div><dt>Built with</dt><dd>Three.js</dd></div>
+          <div><dt>Font</dt><dd>Patrick Hand by Patrick Wagesreiter</dd></div>
         </dl>
-        <button class="main-button" data-action="title">Back to the title</button>
+        <div class="panel"><button class="main-button" data-action="title">Back to the title</button></div>
       </div>
+      <p id="caption" class="card" role="status"></p>
+      <button id="skip-button" class="card" data-action="skip">Skip</button>
     </section>
 
     <!-- Shown over everything when the game can't carry on. src/problem.js fills it in. -->

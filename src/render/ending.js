@@ -1,8 +1,8 @@
 // The ending: the six friends hop in and stack up under the window, the camera follows them
 // up, and the Worm climbs the stack and slips out into the sunshine.
 //
-// It's a short film, not a level: nothing here uses the rules. It plays by itself, and
-// app.js shows the last card once isDone is true.
+// It's a short film, not a level: nothing here uses the rules. It plays by itself, and once
+// isDone is true app.js carries on outdoors, with meadow.js.
 
 import * as THREE from 'three';
 import { FRIENDS } from './assets.config.js';
@@ -26,12 +26,12 @@ const END_Y = TOP + 2;
 const CAMERA_SPEED = 2.2;
 
 // The timing, in ms.
-const START_MS = 700;      // a moment to look around before the first friend comes
-const HOP_EVERY_MS = 650;  // a new friend sets off this often...
+const START_MS = 1500;     // a moment to look around before the first friend comes
+const HOP_EVERY_MS = 720;  // a new friend sets off this often...
 const HOP_MS = 800;        // ...and is in the air this long
 const CLIMB_PAUSE_MS = 500;
-const STEP_MS = 170;       // one step of the Worm's climb
-const FLASH_MS = 1400;     // the burst of light when it slips out
+const STEP_MS = 230;       // one step of the Worm's climb
+const FLASH_MS = 1200;     // the burst of light when it slips out
 
 const HOP_FROM = { x: STACK_X + 10, y: 1 }; // the friends come from off to the right
 
@@ -52,6 +52,13 @@ const CLIMB_STEPS = LAST; // the head starts at place 2 and stops when the tail 
 const CLIMB_AT = START_MS + (FRIENDS.length - 1) * HOP_EVERY_MS + HOP_MS + CLIMB_PAUSE_MS;
 const FLASH_AT = CLIMB_AT + CLIMB_STEPS * STEP_MS;
 const DONE_AT = FLASH_AT + FLASH_MS;
+
+// The story, told under the picture: [from this many ms, the words].
+const CAPTIONS = [
+  [300, 'All six friends were awake.'],
+  [START_MS + 2 * HOP_EVERY_MS, 'Together they made one tall, wobbly tower...'],
+  [CLIMB_AT - 200, '...and the little Worm climbed up to the light.'],
+];
 
 // "sound" has play(name), from sound.js.
 export function createEnding(assets, sound) {
@@ -169,6 +176,10 @@ export function createEnding(assets, sound) {
     // Where the camera should look this frame.
     get view() {
       return { x: VIEW_X, y: cameraY, halfHeight: HALF_HEIGHT };
+    },
+
+    get caption() {
+      return CAPTIONS.filter(([from]) => age >= from).at(-1)?.[1] ?? '';
     },
 
     get isDone() {

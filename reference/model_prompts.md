@@ -38,7 +38,7 @@ matching `reference/concept.png`. Keep it when you change a prompt.
 - [x] `worm_body2.glb`
 - [x] `platform_block.glb`
 - [ ] `crate.glb`
-- [ ] `thorns.glb`
+- [x] `thorns.glb`
 - [x] `creation_spot.glb`
 
 **2. The six friends** (two each: the lifeless object, and the same thing awake)
@@ -46,7 +46,7 @@ matching `reference/concept.png`. Keep it when you change a prompt.
 - [x] `friend_button_alive.glb`
 - [x] `friend_spool_object.glb`
 - [x] `friend_spool_alive.glb`
-- [x] `friend_ribbon_object.glb` (a stand-in made from the awake ribbon; replace it if you make a separate one)
+- [x] `friend_ribbon_object.glb`
 - [x] `friend_ribbon_alive.glb`
 - [x] `friend_safetypin_object.glb`
 - [x] `friend_safetypin_alive.glb`

@@ -6,7 +6,7 @@
 //   'paused'
 //   'gameover'  a little while after the Worm dies
 //   'complete'  a little while after the level is won
-//   'ending'    the film after the last level, then its card
+//   'ending'    the two films after the last level, then The End and the thank you
 //   'credits'   opened from the title
 
 import { LEVELS } from './game/levels.js';
@@ -19,12 +19,14 @@ import { loadAssets } from './render/assets.js';
 import { createLevelView } from './render/levelView.js';
 import { createBackdrop } from './render/backdrop.js';
 import { createEnding } from './render/ending.js';
+import { createMeadow } from './render/meadow.js';
 import { createDebugOverlay } from './render/debug.js';
 import { createHints } from './ui/hints.js';
 import { createUI } from './ui/ui.js';
 
 const GAME_OVER_DELAY_MS = 900; // time to see what happened before the panel appears
 const COMPLETE_DELAY_MS = 500;
+const WASH_MS = 900; // how long the light between the two ending films takes to fill the screen (see styles.css)
 
 const GAME_OVER_TEXT = {
   thorns: 'Oops! Tangled up!',
@@ -42,7 +44,8 @@ let levelIndex = 0;
 let game;         // the rules side of the current level
 let view;         // the picture side of it
 let backdrop;     // the room behind it
-let ending = null; // the film after the last level, while it's on
+let ending = null; // the film that's on after the last level: first ending.js, then meadow.js
+let washedFor = 0; // how long the light between the two films has been growing, in ms
 let debug = null; // the ?debug overlay
 let endedFor = 0; // how long ago the level was won or lost, in ms
 
@@ -107,6 +110,10 @@ const ui = createUI({
     ui.setMusic(sound.music);
   },
   title: backToTitle,
+  skip: skipEnding,
+  watchEnding() {
+    if (screen === 'title' && firstLevelNotDone() === null) startEnding();
+  },
   credits: () => setScreen('credits'),
   closeCredits: showTitle,
 });
@@ -119,6 +126,7 @@ const input = createInput(window, {
   onPause() {
     if (screen === 'playing') setScreen('paused');
     else if (screen === 'paused') setScreen('playing');
+    else if (screen === 'ending') skipEnding();
   },
 });
 
@@ -260,24 +268,56 @@ function showTitle() {
 function startEnding() {
   stage.scene.remove(view.root, backdrop.root);
   ending = createEnding(assets, sound);
+  washedFor = 0;
   backdrop = createBackdrop(ending.size, assets, { windowCentre: ending.windowCentre });
-  stage.scene.add(backdrop.root, ending.root);
-  stage.setLevelSize(ending.size.width, ending.size.height);
-  stage.setView(ending.view);
+  stage.scene.add(backdrop.root);
+  showFilm();
   setScreen('ending');
 }
 
-function updateEnding(ms, now) {
-  const wasDone = ending.isDone;
-  ending.update(ms, now);
+// Out of the window: the room is taken away and the meadow put in its place.
+function goOutdoors() {
+  stage.scene.remove(ending.root, backdrop.root);
+  ending = createMeadow(assets, sound);
+  ui.setOutdoors(true);
+  showFilm();
+}
+
+function showFilm() {
+  stage.scene.add(ending.root);
+  stage.setLevelSize(ending.size.width, ending.size.height);
   stage.setView(ending.view);
-  if (ending.isDone && !wasDone) ui.showEndingCard(FRIEND_ORDER);
+}
+
+function updateEnding(ms, now) {
+  ending.update(ms, now);
+  if (!ending.isDone) {
+    ui.setCaption(ending.caption);
+  } else if (ending.isOutdoors) {
+    ui.showTheEnd();
+  } else {
+    // The room's film is over. Sunlight fills the screen, and when it clears we're outside.
+    if (washedFor === 0) ui.washWithLight();
+    washedFor += ms;
+    if (washedFor >= WASH_MS) goOutdoors();
+  }
+  stage.setView(ending.view);
+}
+
+// Straight to the last cheer, then The End.
+function skipEnding() {
+  if (!ending || (ending.isOutdoors && ending.isDone)) return;
+  if (!ending.isOutdoors) goOutdoors();
+  ui.fadeIn();
+  ending.skip();
 }
 
 function backToTitle() {
   if (!ending) return;
   stage.scene.remove(ending.root);
   ending = null;
+  ui.setOutdoors(false);
+  ui.fadeIn();
   stage.setView(null);
   loadLevel(0); // the room behind the title; this also takes the ending's backdrop away
   showTitle();

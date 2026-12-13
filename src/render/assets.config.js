@@ -28,7 +28,7 @@ export const ASSETS = {
   worm_body1: { fit: [0.9, 0.9, 0.9], anchor: 'center', rotY: 40, scaleMul: 1.18, offset: [0, 0.02, 0], brighten: 1.35, bumps: 0.4, placeholder: createWormBody }, // the middle
   worm_body2: { fit: [0.9, 0.9, 0.9], anchor: 'center', scaleMul: 1.18, offset: [0, -0.03, -0.05], brighten: 1.3, bumps: 0.4, placeholder: createWormBody }, // the tail
   crate: { fit: [0.94, 0.94, 0.94], anchor: 'bottom', placeholder: createCrate },
-  thorns: { fit: [1, 0.6, 0.8], anchor: 'bottom', stretch: 'x', placeholder: createThorns },
+  thorns: { fit: [1.06, 0.62, 0.62], anchor: 'bottom', stretch: 'all', brighten: 2.7, bumps: 0.6, offset: [0, -0.07, 0], placeholder: createThorns },
   creation_spot: { fit: [1.2, 1.5, 0.6], anchor: 'bottom', brighten: 1.3, bumps: 0.6, placeholder: createCreationSpot },
   platform_block: { fit: [1, 1, 1], anchor: 'center', stretch: 'all', brighten: 2.5, tint: '#e3ecff', mustBeCube: true, placeholder: createGround },
 
