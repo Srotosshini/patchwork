@@ -4,7 +4,7 @@ A cozy 2.5D puzzle game about a tiny plush worm finding its way out of a forgott
 Six levels, about 20 minutes. Bring each lost craft object to the Creation Spot to wake it up as a
 friend, and at the end the friends stack up so the Worm can climb out of the window.
 
-Made by Maliha Nahiyan Srotosshini for CGDD F26.
+This is **Game 2 for the CGDD F26 class**, made by Maliha Nahiyan Srotosshini.
 
 It is plain HTML, CSS and JavaScript. There is nothing to install or build, and it works offline.
 
@@ -65,23 +65,13 @@ localStorage.removeItem('patchwork-progress')
 
 ## Put it online with GitHub Pages
 
-This makes the game playable at `https://YOUR-USERNAME.github.io/patchwork/`. Everything in the
-repository becomes public, including the brief and the reference picture.
+The code is at <https://github.com/Srotosshini/patchwork>. GitHub Pages can make it playable at
+`https://srotosshini.github.io/patchwork/`:
 
-1. Sign in at <https://github.com> and click **New repository** (the **+** at the top right).
-2. Name it `patchwork` (all lowercase, because it becomes part of the address). Choose
-   **Public**. Leave "Add a README", ".gitignore" and "license" unticked, because this folder
-   already has its own. Click **Create repository**.
-3. In a terminal in this folder, run these two lines (with your username):
-   ```
-   git remote add origin https://github.com/YOUR-USERNAME/patchwork.git
-   git push -u origin main
-   ```
-   The first time, a window asks you to sign in to GitHub. Do that, and the push carries on.
-4. On the repository's GitHub page, open **Settings**, then **Pages** in the left menu.
-5. Under **Build and deployment**, set **Source** to **Deploy from a branch**. Under
+1. On the repository's GitHub page, open **Settings**, then **Pages** in the left menu.
+2. Under **Build and deployment**, set **Source** to **Deploy from a branch**. Under
    **Branch**, pick **main** and **/ (root)**, then click **Save**.
-6. Wait a minute or two. Refresh the Pages settings: at the top it says
+3. Wait a minute or two. Refresh the Pages settings: at the top it says
    **Your site is live at** with the address. Open it and play.
 
 After that, every `git push` updates the online game within a couple of minutes. The empty
