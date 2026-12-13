@@ -22,6 +22,7 @@ import { createEnding } from './render/ending.js';
 import { createMeadow } from './render/meadow.js';
 import { loadWoodPictures } from './render/ground.js';
 import { createIntro } from './render/intro.js';
+import { createLogo } from './render/logo.js';
 import { createTitleScene } from './render/titleScene.js';
 import { createPortrait, createStillPortrait } from './render/portrait.js';
 import { createDebugOverlay } from './render/debug.js';
@@ -50,6 +51,7 @@ let game;         // the rules side of the current level
 let view;         // the picture side of it
 let backdrop;     // the room behind it
 let titleScene = null; // the room on the start screen, while that's on
+let logo = null;       // the 3D name on it (or null without its model: the page shows a flat one)
 let film = null;  // the film that's on: intro.js, ending.js or meadow.js
 let afterFilm = null; // what to do once the film is over and light has filled the screen
 let washedFor = 0; // how long that light has been growing, in ms
@@ -144,10 +146,13 @@ window.addEventListener('keydown', (event) => {
 
 // On the start screen the Worm watches the mouse, and everyone reacts to a click.
 window.addEventListener('pointermove', (event) => {
-  if (screen === 'title') titleScene?.pointAt(stage.roomPoint(event.clientX, event.clientY));
+  if (screen !== 'title') return;
+  titleScene?.pointAt(stage.roomPoint(event.clientX, event.clientY));
+  logo?.pointAt(event.clientX, event.clientY);
 });
 window.addEventListener('pointerdown', (event) => {
   if (screen !== 'title' || event.target.closest('button, .card')) return;
+  if (logo?.poke(event.clientX, event.clientY)) return;
   titleScene?.poke(stage.roomPoint(event.clientX, event.clientY));
 });
 
@@ -308,6 +313,11 @@ function showTitle() {
   titleScene = createTitleScene(assets, sound, progress.friends);
   backdrop = createBackdrop(titleScene.size, assets);
   putOnStage(backdrop.root, titleScene.root);
+  if (logo) {
+    stage.scene.add(logo.root);
+    onStage.push(logo.root);
+    logo.wave();
+  }
   stage.setLevelSize(titleScene.size.width, titleScene.size.height);
   stage.setView(titleScene.view);
   ui.setTitle({ friends: FRIEND_ORDER, done: progress.levelsDone, continueAt: firstLevelNotDone() });
@@ -409,6 +419,7 @@ function update(now) {
     updateFilm(ms, now);
   } else if (titleScene) {
     titleScene.update(ms, now);
+    logo?.update(ms, now, ui.logoSpots(), stage.roomPoint);
   } else {
     if (screen === 'playing') updatePlaying(ms, now);
     // The room keeps living on every screen: breathing, glows, dust and the camera drift.
@@ -431,6 +442,7 @@ ui.setMusic(sound.music);
 const [assets] = await Promise.all([loadAssets(), loadWoodPictures()]);
 ui.setFriendPictures(takeFriendPictures());
 showFriends();
-ui.setReady();
+logo = createLogo(assets, sound);
+ui.setReady({ has3DLogo: logo !== null });
 showTitle();
 requestAnimationFrame(frame);

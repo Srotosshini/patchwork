@@ -16,6 +16,7 @@
 //              when the model is small on screen
 //   matteify   true: make it less shiny (metalness at most 0.2, roughness at least 0.6)
 
+import * as THREE from 'three';
 import {
   createWormHead, createWormBody, createCrate, createThorns, createCreationSpot, createGround, createFriend,
   createDecorPlant, createDecorHangingPlant, createDecorShelf, createDecorLamp, createDecorFrame,
@@ -31,6 +32,10 @@ export const ASSETS = {
   thorns: { fit: [1.06, 0.62, 0.62], anchor: 'bottom', stretch: 'all', brighten: 2.7, bumps: 0.6, offset: [0, -0.07, 0], placeholder: createThorns },
   creation_spot: { fit: [1.2, 1.5, 0.6], anchor: 'bottom', brighten: 1.3, bumps: 0.6, placeholder: createCreationSpot },
   platform_block: { fit: [1, 1, 1], anchor: 'center', stretch: 'all', brighten: 2.5, tint: '#e3ecff', mustBeCube: true, placeholder: createGround },
+
+  // The nine letters of the name on the start screen, in one file (see logo.js). There's no
+  // placeholder: the flat patches in index.html stay instead.
+  title_letters: { fit: [10.2, 2, 2], brighten: 1.08, bumps: 0.8, placeholder: () => new THREE.Group() },
 
   // Background props. They sit behind the level (backdrop.js says where), never on the grid.
   decor_plant: { fit: [1.4, 1.8, 1.4], placeholder: createDecorPlant },

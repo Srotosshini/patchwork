@@ -396,27 +396,51 @@ button {
   gap: clamp(8px, 2vh, 18px);
 }
 
-#ui #title-top .patches {
+#ui #logo {
+  flex-wrap: wrap;
+  justify-content: center;
+  row-gap: 0.1em;
   margin: 0;
-  font-size: clamp(34px, min(8.6vw, 15vh), 124px);
+  font-size: clamp(34px, min(8.6vw, 13.5vh), 124px);
+}
+
+/* The same shape as the 3D letters, which go exactly on top of these. */
+#logo span {
+  padding: 0.23em 0;
+}
+
+/* Still there for the layout and for screen readers, but not seen. */
+#ui #logo.is-3d span {
+  animation: none;
+  transform: none;
+  opacity: 0;
+  cursor: pointer;
+}
+
+/* A narrow window: PATCH above WORK, so the letters can stay big. */
+@media (max-width: 700px) and (min-height: 620px) {
+  #ui #logo {
+    width: 5.7em;
+    font-size: min(15vw, 7.8vh);
+  }
 }
 
 /* The letters drop in one by one, then bob gently. */
-#title-top .patches span {
+#logo span {
   animation:
     drop-in 0.7s cubic-bezier(0.3, 1.6, 0.5, 1) backwards,
     bob 3s ease-in-out infinite alternate;
   animation-delay: calc(var(--i, 0) * 70ms), calc(var(--i, 0) * -700ms);
 }
 
-#title-top .patches span:nth-child(2) { --i: 1; }
-#title-top .patches span:nth-child(3) { --i: 2; }
-#title-top .patches span:nth-child(4) { --i: 3; }
-#title-top .patches span:nth-child(5) { --i: 4; }
-#title-top .patches span:nth-child(6) { --i: 5; }
-#title-top .patches span:nth-child(7) { --i: 6; }
-#title-top .patches span:nth-child(8) { --i: 7; }
-#title-top .patches span:nth-child(9) { --i: 8; }
+#logo span:nth-child(2) { --i: 1; }
+#logo span:nth-child(3) { --i: 2; }
+#logo span:nth-child(4) { --i: 3; }
+#logo span:nth-child(5) { --i: 4; }
+#logo span:nth-child(6) { --i: 5; }
+#logo span:nth-child(7) { --i: 6; }
+#logo span:nth-child(8) { --i: 7; }
+#logo span:nth-child(9) { --i: 8; }
 
 @keyframes bob {
   from { translate: 0 -0.035em; }
@@ -525,6 +549,13 @@ button {
   visibility: hidden;
 }
 
+/* On a phone everything above the Worm has to be a little smaller. */
+@media (max-width: 480px) {
+  #ui #tagline { padding: 8px 14px; font-size: 15px; }
+  #ui #level-buttons { gap: 7px; }
+  #ui #level-buttons button { width: 52px; height: 52px; }
+}
+
 @media (max-width: 900px) {
   #ui #title-bottom { justify-content: center; text-align: center; }
   .key-list { justify-content: center; }
@@ -532,7 +563,7 @@ button {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  #title-top .patches span { animation: none; }
+  #logo span { animation: none; }
 }
 
 /* ---------- The problem card ---------- */

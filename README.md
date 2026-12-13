@@ -122,6 +122,10 @@ stacks every friend in `FRIENDS`, so it grows by itself.
 
 ## The start screen and the opening story
 
+The name is made of nine 3D patches (`models/title_letters.glb`, moved by `src/render/logo.js`). Each
+one sits exactly where the flat letter is in `index.html`, so `#logo` in `src/ui/styles.css` sets their
+size and place. Click them!
+
 On the start screen (`src/render/titleScene.js`) the Worm watches the mouse, friends you haven't woken
 yet are asleep, and everyone reacts to a click. Pressing Play shows a 15-second story
 (`src/render/intro.js`) before level 1. `Esc` or the Skip button skips it, and Continue and the level

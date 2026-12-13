@@ -60,12 +60,18 @@ export function createUI(actions) {
       document.querySelector(`[data-screen="${name}"] .main-button:not([hidden])`)?.focus();
     },
 
+    // Where each letter of the name is on the page, for the 3D ones (see logo.js).
+    logoSpots() {
+      return [...find('logo').children].map((letter) => letter.getBoundingClientRect());
+    },
+
     setFriendPictures(newPictures) {
       pictures = newPictures;
     },
 
     // Lets Play be pressed, once everything has loaded.
-    setReady() {
+    setReady({ has3DLogo }) {
+      find('logo').classList.toggle('is-3d', has3DLogo);
       find('play-button').disabled = false;
       document.querySelector('[data-screen="title"]').classList.remove('loading');
     },

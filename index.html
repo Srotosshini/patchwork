@@ -57,7 +57,8 @@
     <!-- One of these at a time. The name in data-screen matches the screen in src/app.js. -->
     <section class="screen loading" data-screen="title">
       <div id="title-top">
-        <h1 class="patches" aria-label="Patchwork">
+        <!-- Flat letters while loading. Then the 3D ones take their places (src/render/logo.js). -->
+        <h1 id="logo" class="patches" role="img" aria-label="Patchwork">
           <span>P</span><span>A</span><span>T</span><span>C</span><span>H</span><span>W</span><span>O</span><span>R</span><span>K</span>
         </h1>
         <p id="tagline" class="card">A tiny creature making a path through a forgotten craft room.</p>

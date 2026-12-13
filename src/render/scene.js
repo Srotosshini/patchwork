@@ -193,11 +193,11 @@ export function createStage(canvas, { ortho = false } = {}) {
     render() {
       renderer.render(scene, camera);
     },
-    // Which point of the room (at z = 0) is under this point of the page.
-    roomPoint(pageX, pageY) {
+    // Which point of the room is under this point of the page, this far in front of the level.
+    roomPoint(pageX, pageY, z = 0) {
       const point = new THREE.Vector3((pageX / window.innerWidth) * 2 - 1, 1 - (pageY / window.innerHeight) * 2, 0.5).unproject(camera);
       if (ortho) return { x: point.x, y: point.y };
-      const along = camera.position.z / (camera.position.z - point.z);
+      const along = (camera.position.z - z) / (camera.position.z - point.z);
       return {
         x: THREE.MathUtils.lerp(camera.position.x, point.x, along),
         y: THREE.MathUtils.lerp(camera.position.y, point.y, along),
