@@ -24,7 +24,7 @@ add a **Window Capture** source and pick the browser window, set **Settings → 
 
 1. Open the game in **Chrome**, in a new **Incognito window** (`Ctrl+Shift+N`). Incognito has no
    saved progress, so the title shows just **Play**, the way a new player sees it. Use the online
-   address (`https://YOUR-USERNAME.github.io/patchwork/`) or, locally, `http://localhost:8000`.
+   address (`https://srotosshini.github.io/patchwork/`) or, locally, `http://localhost:8000`.
 2. Press `F11` for full screen, and `Ctrl+0` so the zoom is exactly 100%. On a normal 1920×1080
    screen, the video will be 1920×1080.
 3. Turn on **Do not disturb** (Windows notification centre, bottom right), so no pop-ups appear.
