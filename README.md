@@ -161,6 +161,7 @@ in `src/game/state.js`. None of them use any graphics.
   (`ground.js` builds the wooden beams, `foliage.js` grows the ivy, `meadow.js` is the end scene
   outdoors, `quilt.js` paints its patchwork, and `portrait.js` is the friend dancing on the win card)
 - `src/ui/`: the cards and panels, and their look
+- `icons/`: the picture on the browser tab
 - `textures/`: the wood for the beams and panels, cut from the `platform_block` model
 - `src/sound.js`: the soft sounds, made by the browser (there are no sound files)
 - `src/music.js`: the background music, also made by the browser
